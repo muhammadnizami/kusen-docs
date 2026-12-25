@@ -22,6 +22,8 @@ What the documentation says and what our tests on real Windows showed, with link
 |---|---|---|---|
 | C1 | R1 | What the tester does | What they should see |
 
+Name the checks that need a screenshot: the ones about what people see. Text proves the rest.
+
 ## Not included
 
 What someone might expect here but will not find, and why.

@@ -43,8 +43,10 @@ The builder may decide and carry on, marks the choice "owner to confirm" and kee
 
 ## Evidence
 
-- **Every item** gets a short report: what was tested, the steps, what Windows did, what Kusen did, pass or fail, and a screenshot of Kusen.
-- **Every milestone** gets a summary page with screenshots and, from milestone 1, a short recording.
+- **Every item** gets a short report: what was tested, the steps, what Windows did, what Kusen did, and pass or fail.
+- **Text output is published as text,** in a file next to the report. A picture of text shows nothing more, and nobody can search or copy it.
+- **Screenshots show the user interface:** a window, the desktop or a message, in the state that a check is about.
+- **Every milestone** gets a summary page and, from milestone 1, a short recording.
 - **Failures stay in the report,** with a link to the work item that will fix them.
 - **Windows results are published as text.** Microsoft only allows whole, unedited screenshots of Windows, and a screenshot of someone's PC can show personal things.
 - Reports go in [`evidence/`](../evidence/). Large files are attached to GitHub releases.

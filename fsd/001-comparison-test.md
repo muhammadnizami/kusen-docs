@@ -23,7 +23,7 @@ Kusen should behave like Windows, so we need a quick and honest way to see where
 | R5 | Keep known differences in a file, each with a reason and both answers. If one starts to match, either answer changes or the reason is blank, fail until the file is corrected |
 | R6 | Explain every case in plain language. A case with a missing or empty explanation fails |
 | R7 | Write a report with a summary, the differences first, all cases, and the versions of both systems |
-| R8 | Take a screenshot of the Kusen virtual machine during the run. A missing or blank one fails |
+| R8 | Keep the complete output of both systems as text files next to the report, and link them from it |
 | R9 | Run on every push, with no network connection inside the virtual machine. If the machine reports a connection, fail |
 | R10 | End with a clear failure if the virtual machine hangs or does not switch off, or if the probe hangs or crashes |
 
@@ -36,13 +36,13 @@ Kusen should behave like Windows, so we need a quick and honest way to see where
 | C3 | R4 | Compare against an empty file | The comparison fails |
 | C4 | R5 | List a matching case as a known difference. Then list a differing case with another answer, and with a blank reason | The comparison fails each time and says why |
 | C5 | R6 | Remove one explanation, then empty another | The comparison fails and names the case |
-| C6 | R7, R8 | Open the report of a normal run | A reader who has not seen the code can tell what was tested and what differed, and sees the screenshot |
+| C6 | R7, R8 | Open the report of a normal run | A reader who has not seen the code can tell what was tested and what differed, and can open the complete output of both systems |
 | C7 | R10 | Run with a program that never ends, and with one that crashes | The run fails within its time limit and says why |
-| C8 | R4, R8, R9, R10 | Try results from the same system twice, results that do not say where they come from, a missing or blank screenshot, a machine with a network, and a machine that stays on | Each one fails and says why |
+| C8 | R4, R9, R10 | Try results from the same system twice, results that do not say where they come from, a machine with a network, and a machine that stays on | Each one fails and says why |
 
 ## Not included
 
-- Programs with windows. Milestone 1 adds them, because they need the desktop.
+- Programs with windows, and screenshots of them. Milestone 1 adds both, because they need the desktop.
 - Windows 11 itself. GitHub's Windows machines run Windows Server 2025. Runs on a Windows 11 PC follow once one is set up for it.
 
 ## Open questions

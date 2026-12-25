@@ -12,7 +12,7 @@ Plans, specifications, decisions and test reports for [Kusen](https://github.com
 | [Ground rules](docs/05-ground-rules.md) | Legal limits, names and licences |
 | [Decisions](decisions/) | Why the big choices were made |
 | [FSD](fsd/) | What each feature must do, one chapter per feature |
-| [Evidence](evidence/) | Test reports with screenshots, including failures |
+| [Evidence](evidence/) | Test reports, including failures |
 
 Work items are in the [issue list of the code repository](https://github.com/muhammadnizami/kusen/issues).
 

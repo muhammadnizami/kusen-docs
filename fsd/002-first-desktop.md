@@ -43,6 +43,8 @@ To be recorded on real Windows before building:
 | C7 | R10 | Press the power button in the virtual machine | It switches off by itself, and the next start shows no disk errors |
 | C8 | R11 | Build with a branding file that says "Example" | "Kusen" appears nowhere on screen |
 
+Screenshots in the report: the desktop after starting (C1), with the new icon (C2), with the window open and minimised (C3), the message (C5), both screen sizes (C6) and the other name (C8). Text proves the rest.
+
 ## Not included
 
 - Taskbar, Start menu, file manager and settings. They come in milestone 2.

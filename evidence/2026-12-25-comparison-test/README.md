@@ -2,6 +2,8 @@
 
 *Work item [2](https://github.com/muhammadnizami/kusen/issues/2). Specifications: [FSD 001](../../fsd/001-comparison-test.md) and [FSD 003](../../fsd/003-safety-check.md).*
 
+*Changed on 26 December 2026: the complete output of both systems replaced a screenshot that only showed text.*
+
 ## What this is
 
 The first test report of Kusen, and the first check of the test system itself. A small program tried 41 things that Windows programs do, such as opening a file that does not exist. The same file ran on real Windows and on Kusen in a virtual machine, and the answers were compared.
@@ -44,17 +46,13 @@ Compared on 25 December 2026 at 15:34 UTC. Commit: `794ba55a3bdf7a3e3c28daea430a
 
 The two Windows versions may differ, because Kusen chooses which version it shows to programs.
 
+The complete output of each system: [Windows](windows.txt) and [Kusen](ours.txt).
+
 ### Differences
 
 | Case | What was tried | Windows | Kusen | Result |
 |---|---|---|---|---|
 | `time.leap_day_in_wrong_year` | Convert 29 February 2023, which does not exist, to the time counter | `error 87` (invalid value) | `133221024000000000` | known difference. Wine 10 accepts the date and returns 1 March 2023. Work item [9](https://github.com/muhammadnizami/kusen/issues/9). |
-
-### Screenshot
-
-The Kusen virtual machine at the end of the run. Its text screen cannot draw every letter, so the table below has the exact answers.
-
-![Screen of the Kusen virtual machine](screen.png)
 
 ### All cases
 
