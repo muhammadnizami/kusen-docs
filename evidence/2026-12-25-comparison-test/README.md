@@ -19,6 +19,8 @@ A separate QA session tested the work in three rounds, without seeing how it was
 | The case for replacing a file never looked whether the old text was gone | The case now starts with text in the file and reports what is left |
 | Blank explanations, blank reasons, the same results given twice and a missing screenshot all passed | Each one fails and says why |
 
+Two things QA could not check itself: it could not build the test program, and it tried most failures of the virtual machine with a stand-in. The run on GitHub covers a program that hangs and one that crashes in a real virtual machine.
+
 ## Known problems
 
 - Kusen accepts 29 February 2023, a date that does not exist: work item [9](https://github.com/muhammadnizami/kusen/issues/9).

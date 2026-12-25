@@ -1,6 +1,6 @@
 # FSD 003: safety check
 
-*Status: approved for building, owner to confirm. Milestone: 0.*
+*Status: done except for small gaps, owner to confirm. Milestone: 0. Work item: [10](https://github.com/muhammadnizami/kusen/issues/10).*
 
 ## Purpose
 

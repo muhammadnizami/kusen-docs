@@ -1,6 +1,6 @@
 # FSD 001: comparison test
 
-*Status: approved for building, owner to confirm. Milestone: 0.*
+*Status: done, owner to confirm. Milestone: 0. Work item: [2](https://github.com/muhammadnizami/kusen/issues/2).*
 
 ## Purpose
 
