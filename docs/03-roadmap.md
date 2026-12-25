@@ -12,7 +12,7 @@ Milestones are done in order and have no dates. A milestone is finished when eve
 - [x] A separate QA session has passed that test system
 - [ ] An Auditor session has compared the specifications, the code and the tests, and every finding is settled
 - [x] A readable report is published ([25 December 2026](../evidence/2026-12-25-comparison-test/))
-- [ ] A board shows all open work
+- [x] [A board](https://github.com/users/muhammadnizami/projects/2/views/2) shows all open work
 
 ## Milestone 1: it boots
 

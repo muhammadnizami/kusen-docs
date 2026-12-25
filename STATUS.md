@@ -11,7 +11,7 @@
 | Base system | Debian 13. A [trial with Ubuntu](decisions/0002-debian.md) gave the same results, so it can be replaced |
 | First [skills](https://github.com/muhammadnizami/kusen-skills) | Published |
 | Planning documents | Written, waiting for the owner's [approval](https://github.com/muhammadnizami/kusen/issues/1) |
-| Project board | Waiting for a [permission](https://github.com/muhammadnizami/kusen/issues/4) from the owner. Labels on the [work items](https://github.com/muhammadnizami/kusen/issues) do the job until then |
+| Project board | [Shows every work item](https://github.com/users/muhammadnizami/projects/2/views/2) |
 | Run on Windows 11 | Waiting for the [owner](https://github.com/muhammadnizami/kusen/issues/5) |
 
 **Next:** milestone 1. [FSD 002, the first desktop](fsd/002-first-desktop.md), is a draft. Building starts when the owner approves it.

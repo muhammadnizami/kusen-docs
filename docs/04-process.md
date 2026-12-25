@@ -20,6 +20,8 @@ Expected answers never come from the code being tested. They come from real Wind
 
 ## The board
 
+[The board](https://github.com/users/muhammadnizami/projects/2/views/2) shows every work item in one of these columns:
+
 | Column | Meaning |
 |---|---|
 | Spec | The FSD section is being written |
@@ -29,7 +31,11 @@ Expected answers never come from the code being tested. They come from real Wind
 | QA | Another separate session is testing it |
 | Done | Everything below is true |
 
-At most two items are between Ready and Done at the same time.
+At most two items are between Ready and Done at the same time. A closed item moves to Done by itself. This command moves one to another column:
+
+```
+gh project item-edit 2 --owner muhammadnizami --url <link to the work item> --field Status --value QA
+```
 
 ## When an item is done
 
