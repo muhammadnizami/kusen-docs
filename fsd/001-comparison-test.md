@@ -10,7 +10,7 @@ Kusen should behave like Windows, so we need a quick and honest way to see where
 
 - **Probe:** the test program, `probe.exe`.
 - **Case:** one thing the probe tries, such as opening a file that does not exist.
-- **Known difference:** a case where Kusen is allowed to differ for now, with a reason.
+- **Known difference:** a case where Kusen is allowed to differ for now, with a reason and the answer Kusen gives.
 
 ## Behaviour
 
@@ -18,9 +18,9 @@ Kusen should behave like Windows, so we need a quick and honest way to see where
 |---|---|
 | R1 | Run the same `probe.exe` file on Windows and on Kusen |
 | R2 | Let the probe only report what happened. It never says pass or fail |
-| R3 | Give every case one result: same, different, missing, known difference, or known difference that now matches |
-| R4 | Pass only if every case is the same or a known difference. Missing cases and empty results fail |
-| R5 | Keep known differences in a file, each with a reason. If one starts to match, fail until it is removed from the file |
+| R3 | Give every case one result: same, different, missing, known difference, known difference that now matches, or known difference that changed |
+| R4 | Pass only if every case is the same or a known difference. Missing cases, empty results and a probe that stopped early fail |
+| R5 | Keep known differences in a file, each with a reason and Kusen's answer. If one starts to match, or its answer changes, fail until the file is corrected |
 | R6 | Explain every case in plain language. A case without an explanation fails |
 | R7 | Write a report with a summary, the differences first, all cases, and the versions of both systems |
 | R8 | Take a screenshot of the Kusen virtual machine during the run |
@@ -34,7 +34,7 @@ Kusen should behave like Windows, so we need a quick and honest way to see where
 | C1 | R1, R9 | Push a change and open the run on GitHub | Both systems ran a probe with the same checksum |
 | C2 | R3, R4 | Change one value in a copy of the Kusen results and compare again | The comparison fails and names that case |
 | C3 | R4 | Compare against an empty file | The comparison fails |
-| C4 | R5 | List a matching case as a known difference | The comparison fails and says it now matches |
+| C4 | R5 | List a matching case as a known difference. Then list a differing case with another answer | The comparison fails, and says it now matches or that it changed |
 | C5 | R6 | Remove one explanation | The comparison fails and names the case |
 | C6 | R7, R8 | Open the report of a normal run | A reader who has not seen the code can tell what was tested and what differed, and sees the screenshot |
 | C7 | R10 | Run with a program that never ends, and with one that crashes | The run fails within its time limit and says why |
