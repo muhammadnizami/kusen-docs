@@ -7,10 +7,10 @@ Milestones are done in order and have no dates. A milestone is finished when eve
 ## Milestone 0: foundations
 
 - [ ] The owner has approved the vision, architecture, roadmap, process and ground rules
-- [ ] A safety check runs on every push in all three repositories
-- [ ] The same test program runs on Windows and on Kusen in a virtual machine, and the results are compared on every change
-- [ ] A separate QA session has passed that test system
-- [ ] A readable report with a screenshot is published
+- [x] A safety check runs on every push in all three repositories
+- [x] The same test program runs on Windows and on Kusen in a virtual machine, and the results are compared on every change
+- [x] A separate QA session has passed that test system
+- [x] A readable report with a screenshot is published ([25 December 2026](../evidence/2026-12-25-comparison-test/))
 - [ ] A board shows all open work
 
 ## Milestone 1: it boots
