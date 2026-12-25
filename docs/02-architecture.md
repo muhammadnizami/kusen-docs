@@ -56,11 +56,11 @@ Wine does not imitate a processor. Programs run on it directly, so their speed m
 
 The same `.exe` runs on real Windows and on Kusen in a virtual machine, and a script compares what it reports. [FSD 001](../fsd/001-comparison-test.md) describes this.
 
+The desktop is tested by operating it. From milestone 1, QA sends key presses and clicks to the virtual machine by command, saves pictures of its screen and looks at them. On GitHub the steps are prepared in advance. On a PC, QA can react to what it sees.
+
 ## Renaming
 
 The name, logo and web address come from `branding/branding.json` in the code repository. Programs never contain the name directly, so a fork changes one file.
-
-The desktop is tested by operating it. From milestone 1, QA sends key presses and clicks to the virtual machine by command, saves pictures of its screen and looks at them. On GitHub the steps are prepared in advance. On a PC, QA can react to what it sees.
 
 ## Replacing the base
 
