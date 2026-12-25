@@ -2,7 +2,7 @@
 
 *Status: provisionally approved, owner to confirm.*
 
-Milestones are done in order and have no dates. A milestone is finished when every check passes, its evidence is published and the owner has tried it.
+Milestones are done in order and have no dates. A milestone is finished when every check passes, its evidence is published and the owner has tried it. From milestone 1, the evidence includes start-up time and memory use.
 
 ## Milestone 0: foundations
 
@@ -36,11 +36,12 @@ Milestones are done in order and have no dates. A milestone is finished when eve
 
 - [ ] It runs from a USB drive on a real PC without changing the PC
 - [ ] An installer puts it on an empty disk
+- [ ] The installer can also put it next to Windows. Windows still starts afterwards and has all its files
 - [ ] Networking works, and updates keep the user's files
 
 ## Milestone 5: games
 
-- [ ] The chosen games run on a real PC with a graphics card
+- [ ] Every game in the [version 1 list](01-vision.md#version-1) completes its task on a real PC with a graphics card
 - [ ] The anti-cheat status of each game is documented
 
 Version 1 is released after milestone 5.

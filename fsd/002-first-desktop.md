@@ -21,6 +21,7 @@ After switching on, a person lands on a desktop and starts a Windows program by 
 | R9 | Fit any screen from 1280 x 800 to 1920 x 1080 |
 | R10 | Shut down cleanly when the power button is pressed |
 | R11 | Take the name from the branding file everywhere it appears |
+| R12 | Measure on every run how long it takes from power-on to the desktop, and how much memory is then in use. Put both numbers in the report |
 
 ## How Windows behaves
 
@@ -42,6 +43,7 @@ To be recorded on real Windows before building:
 | C6 | R9 | Start at 1280 x 800 and at 1920 x 1080 | Nothing is cut off |
 | C7 | R10 | Press the power button in the virtual machine | It switches off by itself, and the next start shows no disk errors |
 | C8 | R11 | Build with a branding file that says "Example" | "Kusen" appears nowhere on screen |
+| C9 | R12 | Open the report of a normal run | It shows both numbers |
 
 Screenshots in the report: the desktop after starting (C1), with the new icon (C2), with the window open and minimised (C3), the message (C5), both screen sizes (C6) and the other name (C8). Text proves the rest.
 
