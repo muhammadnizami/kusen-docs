@@ -19,7 +19,7 @@ A separate QA session tested the work in three rounds, without seeing how it was
 | The safety check read the files on disk, so a password that was deleted in a later commit could still have reached the public history. Nothing had: the whole history was checked and is clean | It now checks every version of every file, and every message, name and tag |
 | It doubted the check for crashed programs, and was right. In [one run](https://github.com/muhammadnizami/kusen/actions/runs/51803124065), Wine reported a crashed program as a normal end | Wine's crash handler is off, and a program must print its last line to count as finished |
 | The case for replacing a file never looked whether the old text was gone | The case now starts with text in the file and reports what is left |
-| Blank explanations, blank reasons, the same results given twice and a missing screenshot all passed | Each one fails and says why |
+| Blank explanations, blank reasons and the same results given twice all passed | Each one fails and says why |
 
 Two things QA could not check itself: it could not build the test program, and it tried most failures of the virtual machine with a stand-in. The run on GitHub covers a program that hangs and one that crashes in a real virtual machine.
 
