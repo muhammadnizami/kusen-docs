@@ -1,0 +1,54 @@
+# Process
+
+*Status: provisionally approved, owner to confirm.*
+
+Kusen uses ordered milestones without dates, and a Kanban board inside each one. Waterfall does not fit, because much of Windows' behaviour is undocumented and only shows up in tests. Sprints do not fit either: they coordinate a team around a calendar, and there is no team here.
+
+## Roles
+
+| Role | Who | Job |
+|---|---|---|
+| Owner | A person | Sets direction, approves each FSD chapter, tries each milestone |
+| Builder | One Claude session | Writes the specification, tests, code and documentation |
+| QA | A separate Claude session | Checks the result against the specification without seeing the builder's reasoning |
+| Extra builders | Two or three sessions | Only when several independent tests are failing |
+
+Everyone here can do every job, so there is no hand-over from analyst to developer. The one split that matters is that nobody approves their own work.
+
+## The board
+
+| Column | Meaning |
+|---|---|
+| Spec | The FSD section is being written |
+| Ready | The owner approved it, and work can start |
+| Building | Tests and code are being written |
+| QA | A separate session is checking it |
+| Done | Everything below is true |
+
+At most two items are between Ready and Done at the same time.
+
+## When an item is done
+
+1. Its FSD section says what it does and how to check it.
+2. Its tests were written from the FSD section and run automatically.
+3. The tests give the same result on Windows and on Kusen, or the difference is listed as known.
+4. QA passed it.
+5. The documentation is up to date and the evidence is published.
+
+A fixed bug always comes with a test that would have caught it.
+
+## Approvals while the owner is away
+
+The builder may decide and carry on, marks the choice "owner to confirm" and keeps a list. The builder never does this for anything that touches the owner's computers or accounts. Those steps wait.
+
+## Evidence
+
+- **Every item** gets a short report: what was tested, the steps, what Windows did, what Kusen did, pass or fail, and a screenshot of Kusen.
+- **Every milestone** gets a summary page with screenshots and, from milestone 1, a short recording.
+- **Failures stay in the report,** with a link to the work item that will fix them.
+- **Windows results are published as text.** Microsoft only allows whole, unedited screenshots of Windows, and a screenshot of someone's PC can show personal things.
+- Reports go in [`evidence/`](../evidence/). Large files are attached to GitHub releases.
+
+## After each milestone
+
+The builder writes down what went wrong, updates the skills so it does not happen again, and reports how much of the budget the milestone used. The owner then decides on the next one.

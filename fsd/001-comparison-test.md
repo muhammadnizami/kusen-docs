@@ -1,0 +1,49 @@
+# FSD 001: comparison test
+
+*Status: approved for building, owner to confirm. Milestone: 0.*
+
+## Purpose
+
+Kusen should behave like Windows, so we need a quick and honest way to see where it does not. This system runs one test program on real Windows and on Kusen, compares what it reports, and writes a report that people can read.
+
+## Words used here
+
+- **Probe:** the test program, `probe.exe`.
+- **Case:** one thing the probe tries, such as opening a file that does not exist.
+- **Known difference:** a case where Kusen is allowed to differ for now, with a reason.
+
+## Behaviour
+
+| Number | It must |
+|---|---|
+| R1 | Run the same `probe.exe` file on Windows and on Kusen |
+| R2 | Let the probe only report what happened. It never says pass or fail |
+| R3 | Give every case one result: same, different, missing, known difference, or known difference that now matches |
+| R4 | Pass only if every case is the same or a known difference. Missing cases and empty results fail |
+| R5 | Keep known differences in a file, each with a reason. If one starts to match, fail until it is removed from the file |
+| R6 | Explain every case in plain language. A case without an explanation fails |
+| R7 | Write a report with a summary, the differences first, all cases, and the versions of both systems |
+| R8 | Take a screenshot of the Kusen virtual machine during the run |
+| R9 | Run on every push, with no network connection inside the virtual machine |
+| R10 | End with a clear failure if the virtual machine hangs or the probe crashes |
+
+## Checks
+
+| Number | Covers | Steps | Expected result |
+|---|---|---|---|
+| C1 | R1, R9 | Push a change and open the run on GitHub | Both systems ran a probe with the same checksum |
+| C2 | R3, R4 | Change one value in a copy of the Kusen results and compare again | The comparison fails and names that case |
+| C3 | R4 | Compare against an empty file | The comparison fails |
+| C4 | R5 | List a matching case as a known difference | The comparison fails and says it now matches |
+| C5 | R6 | Remove one explanation | The comparison fails and names the case |
+| C6 | R7, R8 | Open the report of a normal run | A reader who has not seen the code can tell what was tested and what differed, and sees the screenshot |
+| C7 | R10 | Run with a program that never ends, and with one that crashes | The run fails within its time limit and says why |
+
+## Not included
+
+- Programs with windows. Milestone 1 adds them, because they need the desktop.
+- Windows 11 itself. GitHub's Windows machines run Windows Server 2025. Runs on a Windows 11 PC follow once one is set up for it.
+
+## Open questions
+
+None.
