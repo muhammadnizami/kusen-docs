@@ -37,6 +37,10 @@ At most two items are between Ready and Done at the same time.
 
 A fixed bug always comes with a test that would have caught it.
 
+## Reviewing and merging
+
+Code goes through a pull request. QA is its reviewer, and the builder merges it once the automatic tests and QA have passed. Merging has no role of its own, because nothing is left to decide by then. Documents and skills go in directly, after the automatic safety check.
+
 ## Approvals while the owner is away
 
 The builder may decide and carry on, marks the choice "owner to confirm" and keeps a list. The builder never does this for anything that touches the owner's computers or accounts. Those steps wait.

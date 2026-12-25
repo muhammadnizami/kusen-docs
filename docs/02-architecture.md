@@ -60,6 +60,8 @@ The same `.exe` runs on real Windows and on Kusen in a virtual machine, and a sc
 
 The name, logo and web address come from `branding/branding.json` in the code repository. Programs never contain the name directly, so a fork changes one file.
 
+The desktop is tested by operating it. From milestone 1, QA sends key presses and clicks to the virtual machine by command, saves pictures of its screen and looks at them. On GitHub the steps are prepared in advance. On a PC, QA can react to what it sees.
+
 ## Replacing the base
 
 Debian should stay replaceable:
