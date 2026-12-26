@@ -10,7 +10,7 @@ Milestones are done in order and have no dates. A milestone is finished when eve
 - [x] A safety check runs on every push in all three repositories
 - [x] The same test program runs on Windows and on Kusen in a virtual machine, and the results are compared on every change
 - [x] A separate QA session has passed that test system
-- [ ] An Auditor session has compared the specifications, the code and the tests, and every finding is settled
+- [x] An Auditor session has compared the specifications, the code and the tests, and every finding is settled ([report](../evidence/2026-12-26-first-audit/))
 - [x] A readable report is published ([25 December 2026](../evidence/2026-12-25-comparison-test/))
 - [x] [A board](https://github.com/users/muhammadnizami/projects/2/views/2) shows all open work
 
