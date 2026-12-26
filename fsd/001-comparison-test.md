@@ -14,7 +14,7 @@ Kusen should behave like Windows, so we need a quick and honest way to see where
 
 ## What the probe tries
 
-41 cases in eight groups. [The list](https://github.com/muhammadnizami/kusen/blob/main/tests/conformance/cases.json) explains each one.
+71 cases in 13 groups. [The list](https://github.com/muhammadnizami/kusen/blob/main/tests/conformance/cases.json) explains each one.
 
 | Group | Cases | About |
 |---|---|---|
@@ -26,6 +26,11 @@ Kusen should behave like Windows, so we need a quick and honest way to see where
 | memory | 4 | Asking for memory and giving it back |
 | module | 2 | Libraries and functions that do not exist |
 | environment | 3 | Reading and filling in variables |
+| mouse | 2 | Double-clicks |
+| start | 11 | Starting files that are missing, damaged or made for another processor |
+| icon | 10 | Choosing one picture from several |
+| window | 6 | Windows outside the screen |
+| process | 1 | What happens to a program when the one that started it ends |
 
 ## Behaviour
 
@@ -67,7 +72,7 @@ Kusen should behave like Windows, so we need a quick and honest way to see where
 
 ## Not included
 
-- Programs with windows, and screenshots of them. Milestone 1 adds both, because they need the desktop.
+- Using programs by hand, and screenshots of them. The probe opens windows but nobody clicks in them. [FSD 004](004-operating-the-machine.md) adds this.
 - Windows 11 itself. GitHub's Windows machines run Windows Server 2025. Runs on a Windows 11 PC follow once one is set up for it.
 
 ## Open questions

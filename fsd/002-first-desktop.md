@@ -30,13 +30,23 @@ After switching on, a person lands on a desktop and starts a Windows program by 
 
 ## How Windows behaves
 
-To be recorded on real Windows before building:
+Recorded on Windows Server 2025 on 26 December 2026 by the [comparison test](001-comparison-test.md).
 
-- how long the gap between two clicks may be for a double-click
-- what a program gets back when it starts a file that is missing, damaged or made for another processor
-- how icons are chosen for programs that contain several sizes
-- where a window opens when a program asks for a position outside the screen
-- what happens to open programs when the desktop's process ends
+| Question | Windows | What the desktop does |
+|---|---|---|
+| How long may the gap between two clicks be? | 500 milliseconds, within an area of 4 x 4 pixels | Asks the system for both values instead of fixing them |
+| What happens when a file cannot start? | Missing: error 2. A folder: error 5. Empty or cut off: error 193. A renamed text file, or a program for another processor: error 216 | Starts programs with `CreateProcess`, because Wine's `ShellExecuteEx` often gives error 6. Wine's `CreateProcess` still gives 193 where Windows gives 216 ([22](https://github.com/muhammadnizami/kusen/issues/22)), so the desktop looks into the file itself to tell a program for another processor from a file that is no program |
+| Which icon stands for a program with several? | One with a name comes before those with only a number | The same |
+| Which picture does `PrivateExtractIcons` take when the size does not match? | Mostly the next bigger one. For 64 pixels it took 48, not 256 | Asks for a size that Wine handles the same way. Wine differs at 24 and 128 pixels ([23](https://github.com/muhammadnizami/kusen/issues/23)) |
+| Where does a window open when a program asks for a place outside the screen? | Exactly there, so nobody can see it. When `SetWindowPlacement` puts a window completely outside the screen, Windows moves it back | **Differs on purpose (R15).** At first the program gets the same answer as on Windows. A moment later the desktop moves the window onto the screen, and from then on the program sees the new place. This is only for visible windows with a title bar that are not minimised. The comparison test runs without the desktop, so its answers stay the same (B1) |
+| What happens to a program when the one that started it ends? | It keeps running | The same. This is needed for R14 but does not prove it, because open windows may depend on more than that. C11 proves it |
+
+Not recorded yet, to do before the part that needs it is built:
+
+- What Windows does when a window hangs (R13). Microsoft [describes](https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-ishungappwindow) five seconds without an answer.
+- What a starter learns when a program lacks a library (R6). `CreateProcess` may report success although the program ends at once.
+- Which picture stands for a program without an icon (R3).
+- All of this on Windows 11 instead of Windows Server ([5](https://github.com/muhammadnizami/kusen/issues/5)).
 
 ## Checks
 

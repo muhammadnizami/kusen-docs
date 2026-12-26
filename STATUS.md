@@ -7,7 +7,7 @@
 | Work | State |
 |---|---|
 | Safety check on every push ([FSD 003](fsd/003-safety-check.md)) | Working in all three repositories, with [small gaps](https://github.com/muhammadnizami/kusen/issues/10) |
-| Comparison test ([FSD 001](fsd/001-comparison-test.md)) | Working, passed by QA. [Kusen matches Windows in 40 of 41 cases](evidence/2026-12-25-comparison-test/) |
+| Comparison test ([FSD 001](fsd/001-comparison-test.md)) | Working, passed by QA. [Kusen matches Windows in 61 of 71 cases](evidence/2026-12-26-windows-behaviour/). The other 10 are [listed](https://github.com/muhammadnizami/kusen/blob/main/tests/conformance/known-differences.json) |
 | Base system | Debian 13. A [trial with Ubuntu](decisions/0002-debian.md) gave the same results, so it can be replaced |
 | First [skills](https://github.com/muhammadnizami/kusen-skills) | Published |
 | Planning documents | Approved by the owner on 26 December 2026 |
@@ -17,4 +17,4 @@
 | [First desktop](fsd/002-first-desktop.md) | Approved by the owner on 26 December 2026, being built |
 | Run on Windows 11 | Waiting for the [owner](https://github.com/muhammadnizami/kusen/issues/5) |
 
-**Next:** record how Windows behaves, then [try both ways of showing windows](https://github.com/muhammadnizami/kusen/issues/6) and build the first desktop.
+**Next:** finish the tool that [operates the test machine](fsd/004-operating-the-machine.md), then [try both ways of showing windows](https://github.com/muhammadnizami/kusen/issues/6) and build the first desktop.

@@ -4,5 +4,6 @@ Test reports, newest first. Each one says what was tested, what Windows did, wha
 
 | Date | Report | Result |
 |---|---|---|
+| 26 December 2026 | [Comparison test](2026-12-26-windows-behaviour/), with 30 new cases for the desktop | Pass, 61 of 71 cases the same and 10 known differences |
 | 26 December 2026 | [First audit](2026-12-26-first-audit/) | Pass, after fixes. Rare cases are still open |
 | 25 December 2026 | [Comparison test](2026-12-25-comparison-test/) | Pass, 40 of 41 cases the same and 1 known difference |
