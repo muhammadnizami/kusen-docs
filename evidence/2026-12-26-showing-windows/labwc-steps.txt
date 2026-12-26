@@ -1,0 +1,37 @@
+   3.2 s  until 30 test -e /dev/dri/card0
+   3.3 s  run systemctl start seatd; mkdir -p /run/trial; chown user /run/trial; chmod 700 /run/trial
+   3.3 s  run bash /run/job/files/start.sh manager env -u DISPLAY labwc
+   3.4 s  until 30 test -S /tmp/.X11-unix/X0
+   3.4 s  run bash /run/job/files/start.sh windows wine /run/job/files/window.exe normal 100 100
+   3.5 s  until 90 grep normal:.open /tmp/windows.txt
+            normal: open
+   7.2 s  run bash /run/job/files/start.sh other wine /run/job/files/window.exe hang 600 100
+   7.2 s  until 30 grep hang:.hangs /tmp/other.txt
+            hang: hangs now
+  10.4 s  wait 2
+  12.4 s  picture 1-windows
+  12.4 s  drag 250 116 450 460
+  12.7 s  drag 750 116 850 500
+  13.0 s  wait 2
+  15.0 s  picture 2-moved
+  15.1 s  click 710 460
+  15.2 s  wait 2
+  17.2 s  picture 3-minimised
+  17.2 s  run free -m | sed -n 2p; ps -eo comm,rss --sort=-rss | head -8
+            Mem:            1973         335          79          15        1720        1638
+            COMMAND           RSS
+            Xwayland        67364
+            winedevice.exe  27780
+            services.exe    27032
+            explorer.exe    24516
+            labwc           24016
+            winedevice.exe  20420
+            main            20380
+  17.2 s  run pkill -x labwc
+  17.3 s  wait 3
+  20.3 s  picture 4-ended
+  20.3 s  run bash /run/job/files/start.sh again env -u DISPLAY labwc
+  20.3 s  wait 4
+  24.3 s  picture 5-again
+  24.3 s  run ps -eo args | grep '[w]indow.exe'; true
+            /run/job/files/window.exe hang 600 100

@@ -1,0 +1,39 @@
+   3.2 s  until 30 test -e /dev/dri/card0
+   3.3 s  run systemd-run --quiet --unit=screen Xorg :0 -nolisten tcp -ac vt7
+   3.3 s  until 30 test -S /tmp/.X11-unix/X0
+   3.4 s  run bash /run/job/files/start.sh manager openbox
+   3.5 s  wait 1
+   4.5 s  run bash /run/job/files/start.sh windows wine /run/job/files/window.exe normal 100 100
+   4.5 s  until 90 grep normal:.open /tmp/windows.txt
+            normal: open
+   7.9 s  run bash /run/job/files/start.sh other wine /run/job/files/window.exe hang 600 100
+   8.0 s  until 30 grep hang:.hangs /tmp/other.txt
+            hang: hangs now
+  11.1 s  wait 2
+  13.1 s  picture 1-windows
+  13.2 s  drag 250 116 450 460
+  13.5 s  drag 750 116 850 500
+  13.8 s  wait 2
+  15.8 s  picture 2-moved
+  15.8 s  click 710 460
+  15.9 s  wait 2
+  17.9 s  picture 3-minimised
+  17.9 s  run free -m | sed -n 2p; ps -eo comm,rss --sort=-rss | head -8
+            Mem:            1973         319          79           9        1731        1654
+            COMMAND           RSS
+            Xorg            96440
+            winedevice.exe  27840
+            explorer.exe    22576
+            main            20404
+            main            20376
+            plugplay.exe    19288
+            openbox         19024
+  17.9 s  run pkill -x openbox
+  18.0 s  wait 3
+  21.0 s  picture 4-ended
+  21.0 s  run bash /run/job/files/start.sh again openbox
+  21.0 s  wait 4
+  25.0 s  picture 5-again
+  25.1 s  run ps -eo args | grep '[w]indow.exe'; true
+            /run/job/files/window.exe normal 100 100
+            /run/job/files/window.exe hang 600 100

@@ -1,6 +1,6 @@
 # FSD 004: operating the test machine
 
-*Status: being built, owner to confirm. Milestone: 1. Work item: [18](https://github.com/muhammadnizami/kusen/issues/18).*
+*Status: done, owner to confirm. Milestone: 1. Work item: [18](https://github.com/muhammadnizami/kusen/issues/18).*
 
 ## Purpose
 
@@ -18,7 +18,7 @@ The desktop can only be tested by using it. This tool starts Kusen in a virtual 
 | R6 | Wait for something with a time limit, never without one |
 | R7 | Press the power button and check that the machine switches itself off |
 | R8 | Stop at the first step that goes wrong, and say which step it was and why. Save a picture of that moment |
-| R9 | Write down every step with its time and answer |
+| R9 | Write down every step with its time and answer. Nothing from an earlier run may stay in the folder |
 | R10 | Leave the image as it was |
 
 ## Steps
@@ -36,9 +36,11 @@ The desktop can only be tested by using it. This tool starts Kusen in a virtual 
 | `expect TEXT` | The answer of the last command must contain this |
 | `until SECONDS COMMAND` | Repeat the command until it succeeds |
 | `power-button` | Press it |
-| `off SECONDS` | The machine must have switched itself off by then |
+| `off SECONDS` | The machine must have switched itself off by then. A restart does not count |
 
-Empty lines and lines that start with `#` do nothing.
+Empty lines and lines that start with `#` do nothing. Points outside the screen are refused. Spaces before a text are typed, and a space at its end is refused because nobody can see it.
+
+Two things to know when writing steps: for `a | b`, only the success of `b` counts, and `still` is also content with a black screen.
 
 ## Checks
 

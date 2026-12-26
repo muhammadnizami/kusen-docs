@@ -15,6 +15,8 @@
 | First audit | [Settled and passed by QA](evidence/2026-12-26-first-audit/). Rare cases are [still open](https://github.com/muhammadnizami/kusen/issues/16) |
 | Project board | [Shows every work item](https://github.com/users/muhammadnizami/projects/2/views/2) |
 | [First desktop](fsd/002-first-desktop.md) | Approved by the owner on 26 December 2026, being built |
+| [Operating the test machine](fsd/004-operating-the-machine.md) | [Working, passed by QA](evidence/2026-12-26-operating-the-machine/) |
+| How windows reach the screen | X11 with openbox, after a [trial](evidence/2026-12-26-showing-windows/). Waiting for the owner to confirm |
 | Run on Windows 11 | Waiting for the [owner](https://github.com/muhammadnizami/kusen/issues/5) |
 
-**Next:** finish the tool that [operates the test machine](fsd/004-operating-the-machine.md), then [try both ways of showing windows](https://github.com/muhammadnizami/kusen/issues/6) and build the first desktop.
+**Next:** build the [session](https://github.com/muhammadnizami/kusen/issues/19) and the [desktop program](https://github.com/muhammadnizami/kusen/issues/20).

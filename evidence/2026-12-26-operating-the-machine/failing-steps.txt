@@ -1,0 +1,6 @@
+   2.6 s  run echo one
+            one
+   2.6 s  expect one
+   2.6 s  run echo two; false
+            two
+   2.7 s  PROBLEM at line 4: run echo two; false: the command failed

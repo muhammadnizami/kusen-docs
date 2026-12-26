@@ -9,7 +9,7 @@
   Kusen desktop               taskbar, Start menu, files, settings     we write this
   ---------------------------------------------------------------------------------
   Wine                        the Windows API, plus our changes        mostly reused
-  Graphics, sound, input      Mesa, PipeWire, Wayland                  reused
+  Graphics, sound, input      Mesa, PipeWire, X.Org, openbox           reused
   Debian 13                   drivers, networking, updates             reused
   Linux kernel                signed by Debian, never modified         reused
   ---------------------------------------------------------------------------------
@@ -33,10 +33,7 @@ The desktop programs are ordinary Windows programs. They can be developed and te
 3. The session starts the display and Wine.
 4. Wine starts the Kusen desktop, the way Windows starts Explorer.
 
-**Still open:** how windows reach the screen. Milestone 1 begins with a trial of both options.
-
-- *One full-screen Wine desktop.* Wine draws every window. This is simpler and closest to Windows, but 3D speed has to be checked.
-- *One Linux window per Windows window.* This suits 3D and Linux programs better, but the taskbar then has to work across two systems.
+Each Windows window is a window of its own. The X.Org server shows it, and openbox moves it and draws its title bar, so a program that hangs can still be moved and closed. A trial of three ways led to [decision 7](../decisions/0007-windows-on-x11.md).
 
 ## Filling gaps in Wine
 

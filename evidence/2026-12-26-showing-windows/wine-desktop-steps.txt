@@ -1,0 +1,34 @@
+   3.2 s  until 30 test -e /dev/dri/card0
+   3.3 s  run systemd-run --quiet --unit=screen Xorg :0 -nolisten tcp -ac vt7
+   3.3 s  until 30 test -S /tmp/.X11-unix/X0
+   3.4 s  run bash /run/job/files/start.sh windows wine explorer /desktop=Trial,1280x800 cmd /c Z:\\run\\job\\files\\both.bat
+   3.4 s  until 90 grep normal:.open /tmp/windows.txt
+            normal: open
+   7.3 s  until 30 grep hang:.hangs /tmp/windows.txt
+            hang: hangs now
+  10.5 s  wait 2
+  12.5 s  picture 1-windows
+  12.5 s  drag 250 116 450 460
+  12.8 s  drag 750 116 850 500
+  13.1 s  wait 2
+  15.1 s  picture 2-moved
+  15.1 s  click 731 460
+  15.2 s  wait 2
+  17.2 s  picture 3-minimised
+  17.3 s  run free -m | sed -n 2p; ps -eo comm,rss --sort=-rss | head -8
+            Mem:            1973         346         100           9        1682        1627
+            COMMAND           RSS
+            Xorg            96356
+            winedevice.exe  27580
+            explorer.exe    26076
+            explorer.exe    22628
+            services.exe    20824
+            main            20568
+            main            20352
+  17.3 s  run pkill -f '[e]xplorer.* /desktop'
+  17.4 s  wait 3
+  20.4 s  picture 4-ended
+  20.4 s  run bash /run/job/files/start.sh again wine explorer /desktop=Trial,1280x800
+  20.4 s  wait 4
+  24.4 s  picture 5-again
+  24.4 s  run ps -eo args | grep '[w]indow.exe'; true

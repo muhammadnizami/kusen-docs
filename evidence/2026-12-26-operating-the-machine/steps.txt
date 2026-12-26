@@ -1,0 +1,31 @@
+   2.6 s  until 30 test -e /dev/dri/card0
+   2.6 s  run systemd-run --unit=screen Xorg :0 -nolisten tcp -ac vt7
+            Running as unit: screen.service; invocation ID: cc0f96e6792c4edfb4ac08344bfa7bd3
+   2.7 s  until 30 test -S /tmp/.X11-unix/X0
+   2.7 s  run systemd-run --unit=editor --uid=user --setenv=HOME=/home/user --setenv=DISPLAY=:0 --setenv=WINEDEBUG=-all "--setenv=WINEDLLOVERRIDES=mscoree,mshtml=" wine explorer /desktop=Test,1280x800 notepad 'C:\note.txt'
+            Running as unit: editor.service; invocation ID: b3842faf543a4447ad4f32965eacb21e
+   2.8 s  until 90 ps -eo args | grep '^[^ ]*notepad'
+            notepad C:\note.txt
+   6.8 s  wait 5
+  11.8 s  still 60
+  12.8 s  picture question
+  12.8 s  keys ret
+  13.0 s  still 20
+  14.0 s  click 400 300
+  14.1 s  type Kusen types: Hello, World 123
+  18.5 s  picture editor
+  18.5 s  double-click 70 61
+  18.7 s  still 20
+  19.8 s  picture selected
+  19.8 s  type wrote:
+  20.7 s  keys spc
+  20.8 s  click 17 41
+  20.9 s  still 20
+  22.0 s  picture menu
+  22.0 s  click 36 95
+  22.1 s  until 10 test -s /home/user/.wine/drive_c/note.txt
+  22.1 s  run echo -n 'Kusen wrote: Hello, World 123' | cmp - /home/user/.wine/drive_c/note.txt
+  22.2 s  run cat /home/user/.wine/drive_c/note.txt
+            Kusen wrote: Hello, World 123
+  22.2 s  power-button
+  22.2 s  off 60

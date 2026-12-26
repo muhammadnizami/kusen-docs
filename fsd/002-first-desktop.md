@@ -87,4 +87,4 @@ Screenshots in the report: the desktop after starting (C1) and after its crash (
 ## Open questions
 
 - **How long may starting take?** For now: measure it first, then set a limit in this chapter.
-- **How do windows reach the screen?** For now: decided after the trial in work item [6](https://github.com/muhammadnizami/kusen/issues/6). Nothing in this chapter depends on the answer.
+- **How do windows reach the screen?** For now: each as a window of its own, with X11 and openbox. A [trial](../evidence/2026-12-26-showing-windows/) showed that the other two ways do not meet R13 and R14. See [decision 7](../decisions/0007-windows-on-x11.md).
