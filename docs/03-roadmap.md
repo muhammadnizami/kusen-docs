@@ -1,12 +1,12 @@
 # Roadmap
 
-*Status: provisionally approved, owner to confirm.*
+*Status: approved by the owner on 26 December 2026.*
 
 Milestones are done in order and have no dates. A milestone is finished when every check passes, the Auditor has looked at everything, the evidence is published and the owner has tried it. From milestone 1, the evidence includes start-up time and memory use.
 
 ## Milestone 0: foundations
 
-- [ ] The owner has approved the vision, architecture, roadmap, process and ground rules
+- [x] The owner has approved the vision, architecture, roadmap, process and ground rules
 - [x] A safety check runs on every push in all three repositories
 - [x] The same test program runs on Windows and on Kusen in a virtual machine, and the results are compared on every change
 - [x] A separate QA session has passed that test system

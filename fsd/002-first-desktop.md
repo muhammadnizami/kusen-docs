@@ -1,6 +1,6 @@
 # FSD 002: the first desktop
 
-*Status: draft, owner to approve before building starts. Milestone: 1. Work item: [7](https://github.com/muhammadnizami/kusen/issues/7).*
+*Status: approved by the owner on 26 December 2026, being built. Milestone: 1. Work item: [7](https://github.com/muhammadnizami/kusen/issues/7).*
 
 ## Purpose
 

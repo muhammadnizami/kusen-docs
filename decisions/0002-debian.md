@@ -1,6 +1,6 @@
 # 2. Use Debian 13 as the base
 
-**Status:** owner to confirm, 25 December 2026
+**Status:** decided 25 December 2026, confirmed by the owner 26 December 2026
 
 **Context.** The owner wants anyone to be able to change, rename and sell Kusen. Some anti-cheat systems on Linux only accept a kernel signed by a distribution they know, and Debian, Ubuntu and Fedora all qualify for that.
 

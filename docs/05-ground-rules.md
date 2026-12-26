@@ -1,6 +1,6 @@
 # Ground rules
 
-*Status: provisionally approved, owner to confirm. This is a working rule set, not legal advice.*
+*Status: approved by the owner on 26 December 2026. This is a working rule set, not legal advice.*
 
 ## Where knowledge about Windows may come from
 

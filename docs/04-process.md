@@ -1,6 +1,6 @@
 # Process
 
-*Status: provisionally approved, owner to confirm.*
+*Status: approved by the owner on 26 December 2026.*
 
 Kusen uses ordered milestones without dates, and a Kanban board inside each one. Waterfall does not fit, because much of Windows' behaviour is undocumented and only shows up in tests. Sprints do not fit either: they coordinate a team around a calendar, and there is no team here.
 

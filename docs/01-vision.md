@@ -1,6 +1,6 @@
 # Vision
 
-*Status: provisionally approved, owner to confirm.*
+*Status: approved by the owner on 26 December 2026.*
 
 ## What Kusen is
 
