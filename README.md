@@ -10,6 +10,7 @@ Plans, specifications, decisions and test reports for [Kusen](https://github.com
 | [Roadmap](docs/03-roadmap.md) | The milestones and the checks each one must pass |
 | [Process](docs/04-process.md) | How work moves from idea to done, and who approves it |
 | [Ground rules](docs/05-ground-rules.md) | Legal limits, names and licences |
+| [Weak points](docs/06-weak-points.md) | Why similar systems are weak, and what Kusen will try to do better |
 | [Decisions](decisions/) | Why the big choices were made |
 | [FSD](fsd/) | What each feature must do, one chapter per feature |
 | [Evidence](evidence/) | Test reports, including failures |

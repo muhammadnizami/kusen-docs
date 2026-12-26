@@ -9,3 +9,4 @@ One page per big choice. A decision is not edited after it is confirmed. A new o
 | [3](0003-mit-licence.md) | Use the MIT licence | Accepted |
 | [4](0004-name.md) | Call it Kusen, with the name in one file | Accepted |
 | [5](0005-languages.md) | Rust for our programs, C inside Wine | Accepted |
+| [6](0006-own-project.md) | Keep Kusen a project of its own, apart from Stained Glass OS | Accepted |

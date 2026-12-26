@@ -11,6 +11,8 @@
 | Base system | Debian 13. A [trial with Ubuntu](decisions/0002-debian.md) gave the same results, so it can be replaced |
 | First [skills](https://github.com/muhammadnizami/kusen-skills) | Published |
 | Planning documents | Written, waiting for the owner's [approval](https://github.com/muhammadnizami/kusen/issues/1) |
+| Research on [similar systems](docs/06-weak-points.md) | Published. A separate session checked the sources |
+| First audit | 31 findings, [being fixed](https://github.com/muhammadnizami/kusen/issues/14) |
 | Project board | [Shows every work item](https://github.com/users/muhammadnizami/projects/2/views/2) |
 | Run on Windows 11 | Waiting for the [owner](https://github.com/muhammadnizami/kusen/issues/5) |
 
