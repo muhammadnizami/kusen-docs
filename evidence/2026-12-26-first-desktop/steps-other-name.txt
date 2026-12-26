@@ -1,0 +1,17 @@
+   3.3 s  until 60 env DISPLAY=:0 xdotool search --onlyvisible --name '^desktop$'
+            14680067
+   4.3 s  run echo text > /home/user/Desktop/broken.exe; hostname; cat /etc/os-release
+            example
+            NAME="Example"
+            PRETTY_NAME="Example 0.1 test image"
+            VERSION_ID=0.1
+            ID=example
+            ID_LIKE=debian
+            VERSION_CODENAME=trixie
+            HOME_URL="https://github.com/muhammadnizami/kusen"
+   4.4 s  wait 2
+   6.4 s  double-click 50 52
+   6.6 s  until 10 env DISPLAY=:0 xdotool search --onlyvisible --name '^Example$'
+            12582913
+   6.6 s  wait 1
+   7.6 s  picture C8-other-name

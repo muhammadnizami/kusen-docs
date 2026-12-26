@@ -14,7 +14,7 @@ Kusen should behave like Windows, so we need a quick and honest way to see where
 
 ## What the probe tries
 
-71 cases in 13 groups. [The list](https://github.com/muhammadnizami/kusen/blob/main/tests/conformance/cases.json) explains each one.
+75 cases in 13 groups. [The list](https://github.com/muhammadnizami/kusen/blob/main/tests/conformance/cases.json) explains each one.
 
 | Group | Cases | About |
 |---|---|---|

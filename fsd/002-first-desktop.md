@@ -1,6 +1,6 @@
 # FSD 002: the first desktop
 
-*Status: approved by the owner on 26 December 2026, being built. Milestone: 1. Work item: [7](https://github.com/muhammadnizami/kusen/issues/7).*
+*Status: approved by the owner on 26 December 2026. Built and passed by QA, waiting for the owner to try it. Milestone: 1. Work item: [7](https://github.com/muhammadnizami/kusen/issues/7).*
 
 ## Purpose
 
@@ -39,14 +39,12 @@ Recorded on Windows Server 2025 on 26 December 2026 by the [comparison test](001
 | Which icon stands for a program with several? | One with a name comes before those with only a number | The same |
 | Which picture does `PrivateExtractIcons` take when the size does not match? | Mostly the next bigger one. For 64 pixels it took 48, not 256 | Asks for a size that Wine handles the same way. Wine differs at 24 and 128 pixels ([23](https://github.com/muhammadnizami/kusen/issues/23)) |
 | Where does a window open when a program asks for a place outside the screen? | Exactly there, so nobody can see it. When `SetWindowPlacement` puts a window completely outside the screen, Windows moves it back | **Differs on purpose (R15).** At first the program gets the same answer as on Windows. A moment later the desktop moves the window onto the screen, and from then on the program sees the new place. This is only for visible windows with a title bar that are not minimised. The comparison test runs without the desktop, so its answers stay the same (B1) |
+| What does the starter learn when a program lacks a library? | `CreateProcess` reports success, then the program ends with 0xC0000135 | Watches a program for its first five seconds, and gives the reason if it ends with such a code |
+| Which picture does a program without an icon have? | `PrivateExtractIcons` finds none | Shows the system's usual picture for programs |
+| When does a window count as not responding? | After 3 seconds not yet, after 8 seconds yes. Microsoft [describes](https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-ishungappwindow) five | Wine gives the same answers. openbox makes its own check, and asks whether to end the program when somebody tries to close such a window |
 | What happens to a program when the one that started it ends? | It keeps running | The same. This is needed for R14 but does not prove it, because open windows may depend on more than that. C11 proves it |
 
-Not recorded yet, to do before the part that needs it is built:
-
-- What Windows does when a window hangs (R13). Microsoft [describes](https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-ishungappwindow) five seconds without an answer.
-- What a starter learns when a program lacks a library (R6). `CreateProcess` may report success although the program ends at once.
-- Which picture stands for a program without an icon (R3).
-- All of this on Windows 11 instead of Windows Server ([5](https://github.com/muhammadnizami/kusen/issues/5)).
+Not recorded yet: all of this on Windows 11 instead of Windows Server ([5](https://github.com/muhammadnizami/kusen/issues/5)).
 
 ## Checks
 
@@ -65,6 +63,10 @@ Not recorded yet, to do before the part that needs it is built:
 | C11 | R14 | Open a program, then end the desktop's process | The desktop is back within five seconds, and the program is still open |
 | C12 | R15 | Start a program that asks for a position outside the screen | Its title bar is on the screen |
 | C13 | R16 | Run a program that tries to change a system file of Linux | It is refused, and the file is unchanged |
+
+The checks run on every change, from [`use.txt`](https://github.com/muhammadnizami/kusen/blob/main/tests/desktop/use.txt), [`again.txt`](https://github.com/muhammadnizami/kusen/blob/main/tests/desktop/again.txt) and [`name.txt`](https://github.com/muhammadnizami/kusen/blob/main/tests/desktop/name.txt). What QA broke is checked again by [`robust.txt`](https://github.com/muhammadnizami/kusen/blob/main/tests/desktop/robust.txt).
+
+Known gaps: a window that hangs while it opens outside the screen (R15, [24](https://github.com/muhammadnizami/kusen/issues/24)), names in Japanese, Chinese and Korean (R3, [25](https://github.com/muhammadnizami/kusen/issues/25)), the keyboard after Alt+Tab ([26](https://github.com/muhammadnizami/kusen/issues/26)) and in the question whether to end a program (R13, [27](https://github.com/muhammadnizami/kusen/issues/27)), and links with a picture of their own (R3, [28](https://github.com/muhammadnizami/kusen/issues/28)).
 
 ## Must not break
 

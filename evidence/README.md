@@ -4,6 +4,7 @@ Test reports, newest first. Each one says what was tested, what Windows did, wha
 
 | Date | Report | Result |
 |---|---|---|
+| 26 December 2026 | [The first desktop](2026-12-26-first-desktop/) | Pass, after two rounds of fixes. Five known gaps |
 | 26 December 2026 | [Trial: how windows reach the screen](2026-12-26-showing-windows/) | openbox on X11 does best |
 | 26 December 2026 | [Operating the test machine](2026-12-26-operating-the-machine/) | Pass |
 | 26 December 2026 | [Comparison test](2026-12-26-windows-behaviour/), with 30 new cases for the desktop | Pass, 61 of 71 cases the same and 10 known differences |

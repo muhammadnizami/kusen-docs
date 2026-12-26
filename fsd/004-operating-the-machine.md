@@ -19,7 +19,7 @@ The desktop can only be tested by using it. This tool starts Kusen in a virtual 
 | R7 | Press the power button and check that the machine switches itself off |
 | R8 | Stop at the first step that goes wrong, and say which step it was and why. Save a picture of that moment |
 | R9 | Write down every step with its time and answer. Nothing from an earlier run may stay in the folder |
-| R10 | Leave the image as it was |
+| R10 | Leave the image as it was. With `--disk FILE`, keep the changes on a copy of it, to test a second start |
 
 ## Steps
 
@@ -35,6 +35,7 @@ The desktop can only be tested by using it. This tool starts Kusen in a virtual 
 | `run COMMAND` | Run it in the machine as administrator. It must succeed |
 | `expect TEXT` | The answer of the last command must contain this |
 | `until SECONDS COMMAND` | Repeat the command until it succeeds |
+| `mark`, `measure NAME` | Write down how many seconds have passed since the last `mark`, or since the machine was switched on |
 | `power-button` | Press it |
 | `off SECONDS` | The machine must have switched itself off by then. A restart does not count |
 

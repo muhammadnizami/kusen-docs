@@ -1,0 +1,189 @@
+   3.3 s  until 60 env DISPLAY=:0 xdotool search --onlyvisible --name '^desktop$'
+            14680067
+   4.3 s  run cp /run/job/files/window.exe /home/user/Desktop/normal.exe; pgrep -f 'desktop[.]exe' > /run/desktop
+   4.3 s  wait 3
+   7.3 s  run env DISPLAY=:0 xprop -root _NET_ACTIVE_WINDOW; env DISPLAY=:0 xprop -name desktop
+            _NET_ACTIVE_WINDOW(WINDOW): window id # 0xe00003
+            WM_STATE(WM_STATE):
+            		window state: Normal
+            		icon window: 0x0
+            _NET_WM_DESKTOP(CARDINAL) = 0
+            _NET_WM_ALLOWED_ACTIONS(ATOM) = _NET_WM_ACTION_CHANGE_DESKTOP, _NET_WM_ACTION_CLOSE, _NET_WM_ACTION_MOVE, _NET_WM_ACTION_MINIMIZE, _NET_WM_ACTION_FULLSCREEN, _NET_WM_ACTION_ABOVE, _NET_WM_ACTION_BELOW, _OB_WM_ACTION_UNDECORATE
+            _KDE_NET_WM_FRAME_STRUT(CARDINAL) = 0, 0, 0, 0
+            _NET_FRAME_EXTENTS(CARDINAL) = 0, 0, 0, 0
+            _NET_WM_STATE(ATOM) = _NET_WM_STATE_BELOW, _OB_WM_STATE_UNDECORATED
+            _OB_APP_TYPE(UTF8_STRING) = "normal"
+            _OB_APP_TITLE(UTF8_STRING) = "desktop"
+            _OB_APP_GROUP_CLASS(UTF8_STRING) = 
+            _OB_APP_GROUP_NAME(UTF8_STRING) = 
+            _OB_APP_CLASS(UTF8_STRING) = "desktop.exe"
+            _OB_APP_NAME(UTF8_STRING) = "desktop.exe"
+            _OB_APP_ROLE(UTF8_STRING) = 
+            _NET_WM_VISIBLE_ICON_NAME(UTF8_STRING) = "desktop"
+            _NET_WM_VISIBLE_NAME(UTF8_STRING) = "desktop"
+            _NET_WM_ICON(CARDINAL) = 	Icon (32 x 32):
+            	                                                                
+            	                      ░░░░░░░░░░░░░░░░░░░░                      
+            	                    ░░░░              ░░░░░░                    
+            	                    ░░░░░░░░░░    ░░░░░░░░░░                    
+            	                    ░░                    ░░                    
+            	                    ░░                    ░░                    
+            	                                          ░░                    
+            	                  ░░                  ░░  ░░░░                  
+            	                  ░░            ░░░░░░░░░░  ░░                  
+            	                  ░░        ░░▒▒▒▒▒▒░░░░░░  ░░                  
+            	                  ░░▒▒░░░░░░▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░                  
+            	                  ▒▒▓▓░░░░░░▓▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒░░                  
+            	                  ▒▒▓▓░░░░░░▒▒▒▒░░░░░░▒▒▒▒▒▒░░                  
+            	                  ▒▒▓▓░░░░▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒░░                  
+            	                  ░░▓▓▓▓░░▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░                  
+            	                  ░░▒▒▓▓▒▒▒▒▓▓▓▓▓▓▓▓▓▓▓▓▒▒░░░░                  
+            	                    ░░▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒░░░░                    
+            	                      ░░▒▒▒▒▓▓▓▓▓▓▒▒░░░░░░                      
+            	                        ░░░░░░▒▒░░░░░░░░                        
+            	                          ░░░░░░░░░░░░                          
+            	                            ░░░░▒▒░░                            
+            	                            ░░░░░░░░                            
+            	                              ░░░░                              
+            	                              ░░░░                              
+            	                              ░░░░                              
+            	                              ░░░░                              
+            	                          ░░░░░░░░░░░░░░                        
+            	                      ░░      ░░▓▓▓▓▒▒░░░░                      
+            	                    ░░      ░░░░▒▒░░░░    ░░                    
+            	                    ░░░░                ░░░░                    
+            	                      ░░░░░░░░░░░░░░░░░░░░                      
+            	                                                                
+            
+            
+            _NET_WM_NAME(UTF8_STRING) = "desktop"
+            WM_ICON_NAME(STRING) = "desktop"
+            WM_NAME(STRING) = "desktop"
+            WM_HINTS(WM_HINTS):
+            		Client accepts input or input focus: False
+            		Initial state is Normal State.
+            		bitmap id # to use for icon: 0xc00016
+            		bitmap id # of mask for icon: 0xc00018
+            		window id # of group leader: 0xe00003
+            _NET_WM_WINDOW_TYPE(ATOM) = _NET_WM_WINDOW_TYPE_NORMAL
+            _MOTIF_WM_HINTS(_MOTIF_WM_HINTS) = 0x3, 0x24, 0x0, 0x0, 0x0
+            WM_NORMAL_HINTS(WM_SIZE_HINTS):
+            		program specified location: 0, 0
+            		program specified minimum size: 1280 by 799
+            		program specified maximum size: 1280 by 799
+            		window gravity: Static
+            _NET_WM_USER_TIME_WINDOW(WINDOW): window id # 0xc00009
+            XdndAware(ATOM) = BITMAP
+            _NET_WM_PID(CARDINAL) = 502
+            WM_LOCALE_NAME(STRING) = "C.UTF-8"
+            WM_CLIENT_MACHINE(STRING) = "kusen"
+            WM_CLASS(STRING) = "desktop.exe", "desktop.exe"
+            WM_PROTOCOLS(ATOM): protocols  WM_DELETE_WINDOW, _NET_WM_PING, WM_TAKE_FOCUS
+   7.5 s  keys down
+   7.7 s  keys ret
+   7.8 s  until 10 env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: normal$'
+            16777217
+   7.8 s  wait 1
+   8.8 s  keys alt+f4
+   9.0 s  until 5 ! env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: normal$'
+   9.0 s  wait 2
+  11.0 s  keys ret
+  11.2 s  until 10 env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: normal$'
+            16777217
+  11.2 s  keys alt+f4
+  11.3 s  until 5 ! env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: normal$'
+  11.4 s  run cd /home/user/Desktop; from=$(find /usr/lib -name notepad.exe | grep x86_64 | head -1); size=$(stat -Lc %s $from); echo $from $size; for part in 5 20 40 60 80 99; do head -c $((size * part / 100)) $from > part$part.exe; done; for n in $(seq 0 19); do dd if=$from bs=$((size / 20 + 1)) skip=$n count=1 2>/dev/null >> slow.exe; sleep 0.2; done; cmp $from slow.exe
+            /usr/lib/x86_64-linux-gnu/wine/x86_64-windows/notepad.exe 509804
+  15.6 s  wait 2
+  17.6 s  picture robust-half-programs
+  17.6 s  run pgrep -f 'desktop[.]exe' | diff /run/desktop -
+  17.6 s  double-click 50 260
+  17.8 s  until 10 . /etc/os-release; env DISPLAY=:0 xdotool search --onlyvisible --name "^$NAME$"
+            10485761
+  17.8 s  wait 1
+  18.8 s  picture robust-half-program-message
+  18.9 s  keys ret
+  19.0 s  run rm /home/user/Desktop/part*.exe /home/user/Desktop/slow.exe
+  19.0 s  run cp /run/job/files/giant.exe /home/user/Desktop/
+  19.1 s  wait 10
+  29.1 s  run pgrep -f 'desktop[.]exe' | diff /run/desktop - && rm /home/user/Desktop/giant.exe
+  29.1 s  run cp /run/job/files/*.lnk /home/user/Desktop/; ls /home/user/Desktop
+            args.lnk
+            dead.lnk
+            normal.exe
+  29.1 s  wait 2
+  31.1 s  picture robust-links
+  31.2 s  double-click 50 52
+  31.4 s  until 10 ps -eo args | grep -i '^[^ ]*notepad.*linked.txt'
+            C:\Windows\System32\notepad.exe C:\linked.txt
+  31.4 s  wait 1
+  32.4 s  run pkill -f 'notepad[.]exe'
+  32.4 s  wait 1
+  33.4 s  double-click 50 156
+  33.6 s  until 10 . /etc/os-release; env DISPLAY=:0 xdotool search --onlyvisible --name "^$NAME$"
+            10485761
+  33.6 s  wait 1
+  34.6 s  picture robust-dead-link
+  34.7 s  keys ret
+  34.8 s  run rm /home/user/Desktop/*.lnk
+  34.8 s  run cp /run/job/files/window.exe /home/user/Desktop/full-crash.exe
+  34.9 s  wait 2
+  36.9 s  double-click 50 52
+  37.1 s  until 10 env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: full-crash$'
+            16777217
+  37.1 s  until 10 ! env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: full-crash$'
+  40.1 s  wait 2
+  42.1 s  double-click 50 156
+  42.3 s  until 5 env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: normal$'
+            16777217
+  42.3 s  keys alt+f4
+  42.5 s  until 5 ! env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: normal$'
+  42.5 s  run cd /home/user/Desktop; rm *; for n in hang without-title; do cp /run/job/files/window.exe $n.exe; done
+  42.6 s  wait 2
+  44.6 s  double-click 50 52
+  44.8 s  until 10 env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: hang$'
+            16777217
+  44.8 s  run env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: hang$' windowmove --sync 200 100
+  44.9 s  wait 10
+  54.9 s  picture robust-hanging
+  54.9 s  click 620 87
+  55.0 s  until 5 ! env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: hang'
+  55.0 s  wait 1
+  56.0 s  picture robust-hanging-minimised
+  56.0 s  click 90 784
+  56.1 s  until 5 env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: hang'
+            16777217
+  56.2 s  wait 1
+  57.2 s  picture robust-hanging-back
+  57.2 s  click 662 87
+  57.3 s  wait 12
+  69.3 s  picture robust-end-process-question
+  69.3 s  click 586 259
+  69.4 s  until 10 ! pgrep -f 'Desktop.hang[.]exe'
+  69.4 s  until 5 ! env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: hang'
+  69.5 s  double-click 50 156
+  69.7 s  until 10 env DISPLAY=:0 xdotool search --onlyvisible --name '^strip$'
+            14680065
+  69.7 s  wait 1
+  70.7 s  picture robust-without-title
+  70.8 s  click 90 784
+  70.9 s  until 5 env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: without-title$'
+            16777217
+  70.9 s  run pkill -9 -f 'without-title[.]exe'
+  71.0 s  run cd /home/user/Desktop; rm *; for n in $(seq -w 120); do cp /run/job/files/window.exe program$n.exe; done
+  71.2 s  wait 3
+  74.2 s  picture robust-many-icons
+  74.2 s  run rm /home/user/Desktop/*; cp /run/job/files/window.exe /home/user/Desktop/normal.exe
+  74.3 s  run pgrep -f 'desktop[.]exe' | diff /run/desktop - && pkill -9 Xorg
+  74.3 s  mark
+  74.3 s  wait 2
+  76.3 s  until 30 env DISPLAY=:0 xdotool search --onlyvisible --name '^desktop$'
+            14680067
+  76.4 s  measure the desktop is back after the screen crashed
+  76.4 s  wait 3
+  79.4 s  double-click 50 52
+  79.6 s  until 10 env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: normal$'
+            16777217
+  79.6 s  picture robust-after-screen-crash
+  79.6 s  power-button
+  79.6 s  off 60

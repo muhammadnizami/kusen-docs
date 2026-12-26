@@ -18,11 +18,11 @@ The checks that answer the [weak points of similar systems](06-weak-points.md) a
 
 ## Milestone 1: it boots
 
-- [ ] One command builds the system image
-- [ ] The image starts in a virtual machine and reaches the Kusen desktop without typing anything
-- [ ] Double-clicking a simple `.exe` opens its window
-- [ ] A program that crashes or hangs does not take the desktop down
-- [ ] Building with a different branding file shows the other name everywhere
+- [x] One command builds the system image
+- [x] The image starts in a virtual machine and reaches the Kusen desktop without typing anything
+- [x] Double-clicking a simple `.exe` opens its window
+- [x] A program that crashes or hangs does not take the desktop down
+- [x] Building with a different branding file shows the other name everywhere
 
 ## Milestone 2: it feels like Windows
 

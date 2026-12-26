@@ -1,0 +1,168 @@
+  12.3 s  until 60 env DISPLAY=:0 xdotool search --onlyvisible --name '^desktop$'
+            12582915
+  13.3 s  measure from power-on to the desktop
+  13.3 s  still 20
+  14.4 s  picture C1-desktop
+  14.4 s  run free -m | awk '/^Mem/ {print "memory in use = " $3 " MB"}'
+            memory in use = 323 MB
+  14.4 s  run cp /run/job/files/window.exe /home/user/Desktop/normal.exe
+  14.4 s  wait 2
+  16.4 s  picture C2-new-icon
+  16.5 s  run rm /home/user/Desktop/normal.exe
+  16.5 s  wait 2
+  18.5 s  picture C2-icon-gone
+  18.5 s  run cd /home/user/Desktop; for n in crash forbidden hang normal outside; do cp /run/job/files/window.exe $n.exe; done; echo "This is a text file" > broken.exe; LC_ALL=C sed "s/kernel32\.dll/missing0.dll/Ig" normal.exe > without-library.exe; cmp -s normal.exe without-library.exe && exit 1; chown user *; sha256sum * > /run/before; cat /run/before
+            a7a3d006d0b37872526f57529014864b1da514e9e00799eb4f8b71d080c5a9a6  broken.exe
+            b7d0e9be1b5fcb080c1910f573c292223a261d9573400ac419a6bf962a7a5a06  crash.exe
+            b7d0e9be1b5fcb080c1910f573c292223a261d9573400ac419a6bf962a7a5a06  forbidden.exe
+            b7d0e9be1b5fcb080c1910f573c292223a261d9573400ac419a6bf962a7a5a06  hang.exe
+            b7d0e9be1b5fcb080c1910f573c292223a261d9573400ac419a6bf962a7a5a06  normal.exe
+            b7d0e9be1b5fcb080c1910f573c292223a261d9573400ac419a6bf962a7a5a06  outside.exe
+            f16ea21e5135c1eb89da2d405c64166f229535648deef90ca918e038e4b6feac  without-library.exe
+  18.5 s  wait 2
+  20.5 s  mark
+  20.5 s  double-click 50 468
+  20.7 s  until 30 env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: normal$'
+            16777217
+  20.8 s  measure first start of a program
+  20.8 s  wait 2
+  22.8 s  picture C3-open
+  22.8 s  run env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: normal$' windowmove --sync 300 200
+  22.8 s  wait 1
+  23.8 s  run env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: normal$' getwindowgeometry
+            Window 16777217
+              Position: 305,230 (screen: 0)
+              Geometry: 472x286
+  23.9 s  expect Position: 305,230
+  23.9 s  expect Geometry: 472x286
+  23.9 s  drag 500 187 700 287
+  24.2 s  wait 1
+  25.2 s  run env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: normal$' getwindowgeometry
+            Window 16777217
+              Position: 505,330 (screen: 0)
+              Geometry: 472x286
+  25.2 s  expect Position: 505,330
+  25.2 s  expect Geometry: 472x286
+  25.2 s  picture C3-moved
+  25.2 s  drag 974 450 1074 450
+  25.5 s  wait 1
+  26.5 s  run env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: normal$' getwindowgeometry
+            Window 16777217
+              Position: 505,330 (screen: 0)
+              Geometry: 572x286
+  26.6 s  expect Position: 505,330
+  26.6 s  expect Geometry: 572x286
+  26.6 s  picture C3-resized
+  26.6 s  click 1200 100
+  26.7 s  wait 1
+  27.7 s  picture C3-behind
+  27.7 s  click 1020 287
+  27.8 s  until 2 ! env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: normal$'
+  27.8 s  until 2 env DISPLAY=:0 xdotool search --onlyvisible --name '^strip$'
+            12582913
+  28.3 s  wait 1
+  29.3 s  picture C3-minimised
+  29.3 s  click 90 784
+  29.4 s  until 2 env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: normal$'
+            16777217
+  29.4 s  until 2 ! env DISPLAY=:0 xdotool search --onlyvisible --name '^strip$'
+  29.8 s  wait 1
+  30.8 s  picture C3-restored
+  30.8 s  click 1062 287
+  30.9 s  until 2 ! env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: normal$'
+  30.9 s  until 5 ! pgrep -f 'normal[.]exe'
+  31.0 s  picture C3-closed
+  31.0 s  click 50 260
+  31.1 s  keys down
+  31.3 s  keys down
+  31.4 s  mark
+  31.4 s  keys ret
+  31.6 s  until 10 env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: normal$'
+            16777217
+  31.6 s  measure second start of the same program
+  31.6 s  run env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: normal$' windowmove --sync 500 450
+  31.7 s  wait 1
+  32.7 s  picture C4-keyboard
+  32.7 s  double-click 50 52
+  32.9 s  until 10 . /etc/os-release; env DISPLAY=:0 xdotool search --onlyvisible --name "^$NAME$"
+            18874369
+  32.9 s  wait 1
+  33.9 s  picture C5-message
+  33.9 s  keys ret
+  34.1 s  until 5 . /etc/os-release; ! env DISPLAY=:0 xdotool search --onlyvisible --name "^$NAME$"
+  34.1 s  double-click 50 676
+  34.3 s  until 10 . /etc/os-release; env DISPLAY=:0 xdotool search --onlyvisible --name "^$NAME$"
+            18874369
+  34.3 s  wait 1
+  35.3 s  picture C5-missing-library
+  35.4 s  keys ret
+  35.5 s  until 5 . /etc/os-release; ! env DISPLAY=:0 xdotool search --onlyvisible --name "^$NAME$"
+  35.5 s  double-click 50 364
+  35.7 s  until 10 env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: hang$'
+            20971521
+  35.8 s  run env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: hang$' windowmove --sync 200 100
+  35.9 s  double-click 50 156
+  36.1 s  until 10 env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: crash$'
+            25165825
+  36.1 s  wait 6
+  42.1 s  picture C10-crashed-and-hanging
+  42.1 s  run ! env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: crash$'
+  42.2 s  run tr -d '\r' < /home/user/.wine/drive_c/test-record.txt
+            normal: open
+            normal: closed
+            normal: open
+            hang: open
+            crash: open
+            hang: hangs now
+            crash: crashes now
+  42.2 s  expect hang: hangs now
+  42.2 s  click 662 87
+  42.3 s  wait 12
+  54.3 s  picture C10-closing
+  54.3 s  click 586 259
+  54.4 s  until 10 ! pgrep -f 'hang[.]exe'
+  54.4 s  until 5 ! env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: hang'
+  54.5 s  run env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: normal$'
+            16777217
+  54.6 s  picture C10-closed
+  54.6 s  run sha256sum /etc/hostname > /run/hostname
+  54.6 s  double-click 50 260
+  54.8 s  until 10 grep 'forbidden: ' /home/user/.wine/drive_c/test-record.txt | grep -v open
+            forbidden: refused: PermissionDenied
+  54.9 s  run grep refused /home/user/.wine/drive_c/test-record.txt && sha256sum -c /run/hostname
+            forbidden: refused: PermissionDenied
+            /etc/hostname: OK
+  54.9 s  keys alt+f4
+  55.1 s  until 5 ! env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: forbidden$'
+  55.1 s  double-click 50 572
+  55.3 s  wait 3
+  58.3 s  run env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: outside$' getwindowgeometry
+            Window 20971521
+              Position: 808,537 (screen: 0)
+              Geometry: 472x286
+  58.3 s  run env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: outside$' getwindowgeometry --shell | tr '\n' ';' | awk -F'[=;]' '{good = ($4 >= 0 && $6 >= 0 && $4 + $8 <= 1290 && $6 <= 780)} END {exit !good}'
+  58.4 s  picture C12-outside
+  58.4 s  run pgrep -f 'desktop[.]exe' > /run/desktop; cat /run/desktop; pkill -9 -f 'desktop[.]exe'
+            506
+  58.5 s  mark
+  58.5 s  until 5 env DISPLAY=:0 xdotool search --onlyvisible --name '^desktop$' && ! pgrep -f 'desktop[.]exe' | grep -qxFf /run/desktop
+            12582915
+  58.9 s  measure the desktop is back after its own crash
+  58.9 s  wait 1
+  59.9 s  run env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: normal$'
+            16777217
+  60.0 s  picture C11-back
+  60.0 s  run cd /home/user/Desktop && sha256sum * | diff /run/before -
+  60.0 s  run ps -eo user,args | grep '[.]exe'
+            user     C:\windows\system32\services.exe
+            user     C:\windows\system32\winedevice.exe
+            user     C:\windows\system32\plugplay.exe
+            user     C:\windows\system32\explorer.exe /desktop
+            user     C:\windows\system32\svchost.exe -k LocalServiceNetworkRestricted
+            user     C:\windows\system32\winedevice.exe
+            user     C:\windows\system32\rpcss.exe
+            user     C:\users\user\Desktop\normal.exe
+            user     C:\users\user\Desktop\outside.exe
+            user     /usr/local/lib/desktop/desktop.exe
+  60.1 s  power-button
+  60.1 s  off 60

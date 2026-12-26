@@ -1,0 +1,16 @@
+   3.3 s  until 60 env DISPLAY=:0 xdotool search --onlyvisible --name '^desktop$'
+            14680067
+   4.3 s  still 20
+   5.4 s  picture C6-largest-screen
+   5.4 s  run journalctl --no-pager -b -1 -n 3; journalctl --no-pager -k | grep -i 'ext4.*vda'
+            Dec 26 15:10:04 kusen systemd-shutdown[1]: Sending SIGTERM to remaining processes...
+            Dec 26 15:10:04 kusen systemd-journald[263]: Received SIGTERM from PID 1 (systemd-shutdow).
+            Dec 26 15:10:04 kusen systemd-journald[263]: Journal stopped
+            Dec 26 15:10:07 kusen kernel: EXT4-fs (vda): mounted filesystem e8268edc-bcd0-4203-a0e2-a12da699bac1 r/w with ordered data mode. Quota mode: none.
+   5.4 s  run ! journalctl --no-pager -k | grep -iE 'recovery|orphan|ext4.*error'
+   5.5 s  double-click 50 468
+   5.7 s  until 30 env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: normal$'
+            16777217
+   5.7 s  picture C6-window
+   5.7 s  power-button
+   5.8 s  off 60

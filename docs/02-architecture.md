@@ -33,7 +33,7 @@ The desktop programs are ordinary Windows programs. They can be developed and te
 3. The session starts the display and Wine.
 4. Wine starts the Kusen desktop, the way Windows starts Explorer.
 
-Each Windows window is a window of its own. The X.Org server shows it, and openbox moves it and draws its title bar, so a program that hangs can still be moved and closed. A trial of three ways led to [decision 7](../decisions/0007-windows-on-x11.md).
+Each Windows window is a window of its own. The X.Org server shows it, and openbox moves it and draws its title bar, so a program that hangs can still be moved and closed. The screen, openbox and the desktop are three services. If one of them stops, it starts again by itself. A trial of three ways led to [decision 7](../decisions/0007-windows-on-x11.md).
 
 ## Filling gaps in Wine
 
