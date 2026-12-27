@@ -1,0 +1,1 @@
+check-libraries: Wine needs libraries that are not in image/packages.txt: libusb-1.0.so.0 libXcursor.so.1

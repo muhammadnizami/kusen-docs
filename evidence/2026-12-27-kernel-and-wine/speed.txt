@@ -1,0 +1,10 @@
+# system = Kusen 0.1 test image
+# probe = 409c5c33e0233fb307994ccf183699ff89a0d2e1c9a1d0c40b1fd6db4ad4bbba
+# kernel = Linux 7.3.8+deb13-amd64
+# wine = wine-11.0
+# ntsync = yes
+# network = none
+taking turns = 18.33 microseconds
+four threads and one lock = 8.89 microseconds
+any of eight events = 2.57 microseconds
+# finished

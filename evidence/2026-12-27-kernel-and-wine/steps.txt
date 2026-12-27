@@ -1,0 +1,17 @@
+   3.3 s  until 60 env DISPLAY=:0 xdotool search --onlyvisible --name '^desktop$'
+            12582915
+   4.3 s  run cp /run/job/files/window32.exe /home/user/Desktop/normal.exe
+   4.3 s  run at=$(od -An -tu4 -j60 -N4 /home/user/Desktop/normal.exe | tr -d ' '); od -An -tx2 -j$((at + 4)) -N2 /home/user/Desktop/normal.exe
+             014c
+   4.4 s  expect 014c
+   4.4 s  wait 2
+   6.4 s  double-click 50 52
+   6.6 s  until 30 env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: normal$'
+            16777217
+   6.7 s  wait 2
+   8.7 s  picture C9-32-bit-program
+   8.7 s  run ls -l /proc/$(pgrep -x wineserver)/fd | grep /dev/ntsync
+            lr-x------ 1 user user 64 Dec 27 01:58 8 -> /dev/ntsync
+   8.7 s  run uname -r; /usr/local/bin/wine --version
+            7.3.8+deb13-amd64
+            wine-11.0

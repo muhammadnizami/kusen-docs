@@ -4,6 +4,7 @@ Test reports, newest first. Each one says what was tested, what Windows did, wha
 
 | Date | Report | Result |
 |---|---|---|
+| 27 December 2026 | [Newer kernel and our own Wine](2026-12-27-kernel-and-wine/) | Pass, after fixes. Threads wait up to 17 times shorter, and 32-bit programs run |
 | 26 December 2026 | [The first desktop](2026-12-26-first-desktop/) | Pass, after two rounds of fixes. Five known gaps |
 | 26 December 2026 | [Trial: how windows reach the screen](2026-12-26-showing-windows/) | openbox on X11 does best |
 | 26 December 2026 | [Operating the test machine](2026-12-26-operating-the-machine/) | Pass |

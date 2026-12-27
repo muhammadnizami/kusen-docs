@@ -1,0 +1,4 @@
+taking turns = 22.52 microseconds
+four threads and one lock = 11.50 microseconds
+any of eight events = 0.88 microseconds
+# finished

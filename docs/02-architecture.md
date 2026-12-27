@@ -33,20 +33,20 @@ The desktop programs are ordinary Windows programs. They can be developed and te
 3. The session starts the display and Wine.
 4. Wine starts the Kusen desktop, the way Windows starts Explorer.
 
-Each Windows window is a window of its own. The X.Org server shows it, and openbox moves it and draws its title bar, so a program that hangs can still be moved and closed. The screen, openbox and the desktop are three services. If one of them stops, it starts again by itself. A trial of three ways led to [decision 7](../decisions/0007-windows-on-x11.md).
+Each Windows window is a window of its own. The X.Org server shows it, and openbox moves it and draws its title bar, so a program that hangs can still be moved and closed. The screen, openbox, the shared part of Wine and the desktop are four services. If one of them stops, it starts again by itself. A trial of three ways led to [decision 7](../decisions/0007-windows-on-x11.md).
 
 ## Filling gaps in Wine
 
 - We pin one Wine release and keep our changes as a numbered series of patches. Each patch names its FSD section and its test.
 - When a missing function can live in a DLL of its own, it goes there instead of into a patch, so Wine updates do not disturb it.
-- Milestone 0 uses Debian's Wine package. Our own build starts in milestone 1.
+- We build Wine 11.0 for 64-bit and 32-bit programs. 32-bit programs need no 32-bit Linux libraries. [FSD 005](../fsd/005-kernel-and-wine.md) describes the build.
 
 ## Speed
 
 Wine does not imitate a processor. Programs run on it directly, so their speed mostly depends on Wine's own functions, the graphics driver and what else is running.
 
 - Kusen starts nothing that the desktop does not need.
-- Wine 11 and later can use NTSYNC, a part of the Linux kernel that speeds up programs with many threads. It needs Linux 6.14 or later. Debian 13 comes with Linux 6.12 and Wine 10, so milestone 1 moves to the newer kernel that Debian offers for it, and to our own build of Wine.
+- Wine 11 and later can use NTSYNC, a part of the Linux kernel that speeds up programs with many threads. It needs Linux 6.14 or later, so Kusen uses the newer kernel from Debian's backports and its own build of Wine. Threads now [wait 3 to 17 times shorter](../evidence/2026-12-27-kernel-and-wine/).
 - Start-up time and memory use are in every report from milestone 1, so a slowdown shows at once.
 
 ## Testing

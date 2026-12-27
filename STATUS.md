@@ -1,13 +1,13 @@
 # Status
 
-*Updated 26 December 2026.*
+*Updated 27 December 2026.*
 
 **Now:** milestone 1, it boots. Milestone 0 is finished.
 
 | Work | State |
 |---|---|
 | Safety check on every push ([FSD 003](fsd/003-safety-check.md)) | Working in all three repositories, with [small gaps](https://github.com/muhammadnizami/kusen/issues/10) |
-| Comparison test ([FSD 001](fsd/001-comparison-test.md)) | Working, passed by QA. [Kusen matches Windows in 65 of 75 cases](evidence/2026-12-26-first-desktop/). The other 10 are [listed](https://github.com/muhammadnizami/kusen/blob/main/tests/conformance/known-differences.json) |
+| Comparison test ([FSD 001](fsd/001-comparison-test.md)) | Working, passed by QA. [Kusen matches Windows in 66 of 75 cases](evidence/2026-12-27-kernel-and-wine/), and with 32-bit programs in 67. The others are [listed](https://github.com/muhammadnizami/kusen/blob/main/tests/conformance/known-differences.json) |
 | Base system | Debian 13. A [trial with Ubuntu](decisions/0002-debian.md) gave the same results, so it can be replaced |
 | First [skills](https://github.com/muhammadnizami/kusen-skills) | Published |
 | Planning documents | Approved by the owner on 26 December 2026 |
@@ -17,6 +17,7 @@
 | [First desktop](fsd/002-first-desktop.md) | [Works in a virtual machine, passed by QA after fixes](evidence/2026-12-26-first-desktop/). Waiting for the owner to try it |
 | [Operating the test machine](fsd/004-operating-the-machine.md) | [Working, passed by QA](evidence/2026-12-26-operating-the-machine/) |
 | How windows reach the screen | X11 with openbox, after a [trial](evidence/2026-12-26-showing-windows/). Waiting for the owner to confirm |
+| [Newer kernel and our own Wine](fsd/005-kernel-and-wine.md) | [Working, passed by QA after fixes](evidence/2026-12-27-kernel-and-wine/). Waiting for the owner to confirm |
 | Run on Windows 11 | Waiting for the [owner](https://github.com/muhammadnizami/kusen/issues/5) |
 
-**Next:** the [newer kernel and our own Wine](https://github.com/muhammadnizami/kusen/issues/8), the audit of milestone 1, and the demo for the owner.
+**Next:** the audit of milestone 1 and the demo for the owner.
