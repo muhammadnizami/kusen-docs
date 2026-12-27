@@ -25,6 +25,8 @@ The [chosen games](../docs/01-vision.md#version-1) do not change this. We know o
 | Size of the test image | 1.3 GB | 2.5 GB |
 | From power-on to switched off, with the test in between | 8.6 s | 9.0 s |
 
+On 27 December 2026 we [repeated it](https://github.com/muhammadnizami/kusen/actions/runs/52109936054) with the finished milestone 1. All tests passed on Ubuntu 26.04 with its Linux 7.0, except one that we left out because it checks the signature of Debian's kernel. 66 of 75 cases behave like Windows, the same as on Debian. Only three files needed changes: the list of packages, the build script and the test workflow.
+
 These are single runs, so the small difference in time means nothing. Fedora and Arch use other package tools and would need a new build script. The [architecture](../docs/02-architecture.md#replacing-the-base) says how we keep the base replaceable.
 
 **Look at this again** at the start of milestone 4. Once there are an installer and updates, a switch costs much more.

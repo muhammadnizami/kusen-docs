@@ -1,0 +1,1 @@
+check-libraries: Wine needs libraries that are not in image/packages.txt: libodbc.so.2

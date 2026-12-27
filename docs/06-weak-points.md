@@ -87,7 +87,7 @@ These are attempts, not promises. "Realistic" means that the method is known and
 
 | Attempt | What others do today | Chance |
 |---|---|---|
-| Compare every change with real Windows and publish the result | Wine runs its tests on Windows too, but they check single functions. We found no other whole system that publishes such a comparison | Realistic, [works for 41 cases](../evidence/2026-12-25-comparison-test/) |
+| Compare every change with real Windows and publish the result | Wine runs its tests on Windows too, but they check single functions. We found no other whole system that publishes such a comparison | Realistic, [works for 75 cases](../evidence/2026-12-27-kernel-and-wine/) |
 | Do the same with whole programs: install one, do its task, compare | Stained Glass OS [installs and starts](https://github.com/Stained-Glass-OS/wine-sg/blob/HEAD/CLAUDE.md) real programs automatically. We found no published comparison with Windows | Realistic for the program list |
 | Give every program an honest label, with date and version | [Valve labels games](https://partner.steamgames.com/doc/steamdeck/compat), in a few classes | Realistic |
 | Treat "slower" as a bug and measure it on every change | A Wine developer said in April 2026 that Wine [does not track speed](https://list.winehq.org/hyperkitty/list/wine-gitlab@list.winehq.org/message/DGHZTFUJJIFR6R77IIVZ2I3UNGYRMUQ5/)† across versions | Realistic for counts, harder for time |

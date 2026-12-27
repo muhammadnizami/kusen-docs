@@ -1,0 +1,19 @@
+   3.6 s  until 60 env DISPLAY=:0 xdotool search --onlyvisible --name '^desktop$'
+            14680067
+   4.8 s  still 20
+   5.9 s  picture C6-largest-screen
+   6.0 s  run grep '"kept"="yes"' /home/user/.wine/user.reg
+            "kept"="yes"
+   6.0 s  run journalctl --no-pager -b -1 -n 3; journalctl --no-pager -k | grep -i 'ext4.*vda'
+            Dec 27 14:24:02 kusen systemd-shutdown[1]: Sending SIGTERM to remaining processes...
+            Dec 27 14:24:02 kusen systemd-journald[222]: Received SIGTERM from PID 1 (systemd-shutdow).
+            Dec 27 14:24:02 kusen systemd-journald[222]: Journal stopped
+            Dec 27 14:24:04 kusen kernel: EXT4-fs (vda): mounted filesystem 75cbc1a2-e225-40bd-b591-a0cd77c7e833 r/w with ordered data mode. Quota mode: none.
+   6.1 s  run ! journalctl --no-pager -k | grep -iE 'recovery|orphan|ext4.*error'
+   6.1 s  double-click 50 572
+   6.3 s  until 30 env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: normal$'
+            16777217
+   6.4 s  picture C6-window
+   6.5 s  run cd /home/user/Desktop && sha256sum * | diff /root/before -
+   6.5 s  power-button
+   6.5 s  off 20

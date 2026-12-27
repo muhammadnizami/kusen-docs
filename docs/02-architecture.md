@@ -57,13 +57,13 @@ The desktop is tested by operating it. From milestone 1, QA sends key presses an
 
 ## Renaming
 
-The name, logo and web address come from `branding/branding.json` in the code repository. Programs never contain the name directly, so a fork changes one file.
+The name and web address come from `branding/branding.json` in the code repository. Programs never contain the name directly, so a fork changes one file. The file also has places for a logo and a short description. Nothing shows them yet.
 
 ## Replacing the base
 
 Debian should stay replaceable:
 
-- Everything that knows about Debian stays in the `image/` folder of the code repository: package names, the build script and the update sources.
+- What knows about Debian stays in few places of the code repository: `image/` (package names, the build script and the update sources), `wine/packages.txt` with two hints in `wine/build.sh`, and the test workflow, which installs its tools.
 - Our own programs need only Linux and Wine, which every distribution has.
 - Once per milestone the tests run on another base. [Decision 2](../decisions/0002-debian.md) has the first result.
 

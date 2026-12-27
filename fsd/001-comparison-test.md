@@ -27,9 +27,9 @@ Kusen should behave like Windows, so we need a quick and honest way to see where
 | module | 2 | Libraries and functions that do not exist |
 | environment | 3 | Reading and filling in variables |
 | mouse | 2 | Double-clicks |
-| start | 11 | Starting files that are missing, damaged or made for another processor |
-| icon | 10 | Choosing one picture from several |
-| window | 6 | Windows outside the screen |
+| start | 12 | Starting files that are missing, damaged or made for another processor, and programs that lack a library |
+| icon | 11 | Choosing one picture from several, and programs without one |
+| window | 8 | Windows outside the screen, and windows that hang |
 | process | 1 | What happens to a program when the one that started it ends |
 
 ## Behaviour
@@ -42,9 +42,9 @@ Kusen should behave like Windows, so we need a quick and honest way to see where
 | R4 | Pass only if every case is the same or a known difference. Missing cases, damaged or empty results, empty answers, lines after the end, results that do not say which program, system and version they come from (for Kusen also the kernel and Wine), results that come from the wrong system, and a probe that stopped early all fail |
 | R5 | Keep known differences in a file, each with a reason, a link to its work item and both answers. If one starts to match, either answer changes or the reason is blank, fail until the file is corrected |
 | R6 | Explain every case in plain language. A case with a missing or empty explanation fails. An explanation has at least 10 characters |
-| R7 | Write a report with a summary, the differences first, all cases, the versions of both systems, the date and the commit. Show the same report on the page of the GitHub run |
-| R8 | Keep everything the probe reported on both systems as text files next to the report, and link them from it. Error messages are in the log of the run |
-| R9 | Run on every push, even if other tests fail, with no network connection inside the virtual machine. If the machine reports a network device, fail |
+| R7 | Write a report with a summary, the differences first, all cases, the versions of both systems, the date and the commit. Show the same report on the page of the GitHub run. The report for 32-bit programs says so in its title |
+| R8 | Keep everything the probe reported on both systems as text files next to the report, and link them from it. Error messages of the program, up to 20 lines, are in `console.log` in the download. If the run fails, they are also in its log |
+| R9 | Run on every push, even if other tests fail. Only what it needs itself can stop it: the test programs, Wine, the image and the machine. Run with no network connection inside the virtual machine. If the machine reports a network device, fail |
 | R10 | End with a clear failure if the virtual machine hangs or does not switch off, or if the probe hangs or crashes. Show the error message of the program |
 
 ### Time limits
@@ -54,7 +54,7 @@ Kusen should behave like Windows, so we need a quick and honest way to see where
 | The program, on Kusen | 120 seconds, then 10 more until it is ended by force |
 | Starting the virtual machine | 240 seconds, on top of the program's limit |
 | Switching it off | 60 seconds |
-| The whole job on GitHub | 10 minutes for Windows, 20 for Kusen |
+| The whole job on GitHub | 10 minutes for Windows, 20 for Kusen. Building Wine first, if it changed, may take 90 |
 
 ## Checks
 

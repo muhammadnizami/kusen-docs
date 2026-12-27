@@ -34,7 +34,7 @@ QA started both systems three times each on [the same machine](https://github.co
 | Second start | 0.2 seconds | 0.2 to 0.3 seconds |
 | Switching off | 0.8 to 0.9 seconds | 1.0 to 1.1 seconds |
 
-Two values got slightly worse: about 20 MB more memory, and 0.2 seconds more to switch off. We have not found the cause of either. In the ordinary test runs, memory was between 296 and 310 MB, against 322 before, but those runs were on different machines and measure at another moment.
+Two values got slightly worse: about 20 MB more memory, and 0.2 seconds more to switch off. [A later experiment](https://github.com/muhammadnizami/kusen/actions/runs/52091829614) showed where they come from: the newer kernel uses about 50 MB more, our own Wine saves about as much, and the longer switching off comes with our own Wine. In the ordinary test runs, memory was between 296 and 310 MB, against 322 before, but those runs were on different machines and measure at another moment.
 
 ## Compared with Windows
 

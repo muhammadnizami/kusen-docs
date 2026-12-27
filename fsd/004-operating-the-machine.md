@@ -18,8 +18,9 @@ The desktop can only be tested by using it. This tool starts Kusen in a virtual 
 | R6 | Wait for something with a time limit, never without one |
 | R7 | Press the power button and check that the machine switches itself off |
 | R8 | Stop at the first step that goes wrong, and say which step it was and why. Save a picture of that moment |
-| R9 | Write down every step with its time and answer. Nothing from an earlier run may stay in the folder |
+| R9 | Write down every step with its time and answer. Nothing that an earlier run of this tool wrote may stay in the folder |
 | R10 | Leave the image as it was. With `--disk FILE`, keep the changes on a copy of it, to test a second start |
+| R11 | With `--files FOLDER`, show the files of a folder in the machine as `/run/job/files` |
 
 ## Steps
 
@@ -29,17 +30,17 @@ The desktop can only be tested by using it. This tool starts Kusen in a virtual 
 | `drag X Y X2 Y2` | Hold the button at the first point and let go at the second |
 | `keys alt+f4` | Press keys together. Names are those of QEMU |
 | `type TEXT` | Type on an American keyboard |
-| `picture NAME` | Save `NAME.png` |
+| `picture NAME` | Save `NAME.png`. Letters, digits and hyphens |
 | `still SECONDS` | Wait until the screen has not changed for a second |
 | `wait SECONDS` | Wait |
-| `run COMMAND` | Run it in the machine as administrator. It must succeed |
+| `run COMMAND` | Run it in the machine as administrator. It must succeed within 60 seconds |
 | `expect TEXT` | The answer of the last command must contain this |
 | `until SECONDS COMMAND` | Repeat the command until it succeeds |
-| `mark`, `measure NAME` | Write down how many seconds have passed since the last `mark`, or since the machine was switched on |
+| `mark`, `measure NAME` | Write down how many seconds have passed since the last `mark`, or since the machine was switched on. Small letters, spaces and hyphens |
 | `power-button` | Press it |
 | `off SECONDS` | The machine must have switched itself off by then. A restart does not count |
 
-Empty lines and lines that start with `#` do nothing. Points outside the screen are refused. Spaces before a text are typed, and a space at its end is refused because nobody can see it.
+The machine has 240 seconds to start. Empty lines and lines that start with `#` do nothing. Points outside the screen are refused. Spaces before a text are typed, and a space at its end is refused because nobody can see it.
 
 Two things to know when writing steps: for `a | b`, only the success of `b` counts, and `still` is also content with a black screen.
 
@@ -51,7 +52,7 @@ Two things to know when writing steps: for `a | b`, only the success of `b` coun
 | C2 | R6, R8 | Use a list in which one step fails, and one with a step that never becomes true | Both stop in time, name the step and the reason, and save a picture |
 | C3 | R2 | Use a list with a step that does not exist | It is refused before the machine starts |
 | C4 | R7 | Press the power button | The machine switches itself off. If it does not, the run fails |
-| C5 | R9 | Read the record of a run | It lists every step with its time |
+| C5 | R9 | Read the record of a run. Run again in the same folder | It lists every step with its time. The files of the first run are gone |
 | C6 | R10 | Compare the checksum of the image before and after | It is the same |
 
 ## Must not break

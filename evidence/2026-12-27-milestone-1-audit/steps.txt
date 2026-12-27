@@ -1,0 +1,253 @@
+   6.6 s  until 60 env DISPLAY=:0 xdotool search --onlyvisible --name '^desktop$'
+            12582915
+   7.8 s  measure from power-on to the desktop
+   7.8 s  still 20
+   8.9 s  picture C1-desktop
+   8.9 s  run free -m | awk '/^Mem/ {print "memory in use = " $3 " MB"}'
+            memory in use = 307 MB
+   9.0 s  run echo "open files = $(ls /proc/[0-9]*/fd 2> /dev/null | grep -c '^[0-9]')"
+            open files = 1957
+   9.0 s  run cp /run/job/files/window.exe /home/user/Desktop/normal.exe
+   9.1 s  wait 2
+  11.1 s  picture C2-new-icon
+  11.1 s  run rm /home/user/Desktop/normal.exe
+  11.1 s  wait 2
+  13.1 s  picture C2-icon-gone
+  13.2 s  run cd /home/user/Desktop; for n in crash edge forbidden hang normal outside tool whole; do cp /run/job/files/window.exe $n.exe; done; echo "This is a text file" > broken.exe; LC_ALL=C sed "s/kernel32\.dll/missing0.dll/Ig" normal.exe > without-library.exe; cmp -s normal.exe without-library.exe && exit 1; chown user *; sha256sum * > /run/before; cat /run/before
+            a7a3d006d0b37872526f57529014864b1da514e9e00799eb4f8b71d080c5a9a6  broken.exe
+            44e3994894ff8a92bc382995e92c76c0598aaa3a082792b719a1c3dea39749f3  crash.exe
+            44e3994894ff8a92bc382995e92c76c0598aaa3a082792b719a1c3dea39749f3  edge.exe
+            44e3994894ff8a92bc382995e92c76c0598aaa3a082792b719a1c3dea39749f3  forbidden.exe
+            44e3994894ff8a92bc382995e92c76c0598aaa3a082792b719a1c3dea39749f3  hang.exe
+            44e3994894ff8a92bc382995e92c76c0598aaa3a082792b719a1c3dea39749f3  normal.exe
+            44e3994894ff8a92bc382995e92c76c0598aaa3a082792b719a1c3dea39749f3  outside.exe
+            44e3994894ff8a92bc382995e92c76c0598aaa3a082792b719a1c3dea39749f3  tool.exe
+            44e3994894ff8a92bc382995e92c76c0598aaa3a082792b719a1c3dea39749f3  whole.exe
+            32ee2a9b40928fb910057ced2df20805a7380d6bbcbb5d64a1126b9fc0648cf8  without-library.exe
+  13.3 s  wait 2
+  15.3 s  mark
+  15.3 s  double-click 50 572
+  15.5 s  until 30 env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: normal$'
+            16777217
+  15.5 s  measure first start of a program
+  15.5 s  wait 2
+  17.5 s  picture C3-open
+  17.6 s  run env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: normal$' windowmove --sync 300 200
+  17.6 s  wait 1
+  18.6 s  run env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: normal$' getwindowgeometry
+            Window 16777217
+              Position: 305,230 (screen: 0)
+              Geometry: 472x286
+  18.7 s  expect Position: 305,230
+  18.7 s  expect Geometry: 472x286
+  18.7 s  drag 500 187 700 287
+  19.0 s  wait 1
+  20.0 s  run env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: normal$' getwindowgeometry
+            Window 16777217
+              Position: 505,330 (screen: 0)
+              Geometry: 472x286
+  20.0 s  expect Position: 505,330
+  20.0 s  expect Geometry: 472x286
+  20.0 s  picture C3-moved
+  20.1 s  drag 974 450 1074 450
+  20.4 s  wait 1
+  21.4 s  run env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: normal$' getwindowgeometry
+            Window 16777217
+              Position: 505,330 (screen: 0)
+              Geometry: 572x286
+  21.4 s  expect Position: 505,330
+  21.4 s  expect Geometry: 572x286
+  21.4 s  picture C3-resized
+  21.5 s  click 1041 287
+  21.6 s  until 5 env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: normal$' getwindowgeometry --shell | tr '\n' ';' | awk -F'[=;]' '{good = ($4 <= 10 && $6 <= 60 && $8 >= 1260 && $10 >= 730)} END {exit !good}'
+  21.6 s  wait 1
+  22.6 s  run env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: normal$' getwindowgeometry --shell | tr '\n' ';' | awk -F'[=;]' '{good = ($4 <= 10 && $6 <= 60 && $8 >= 1260 && $10 >= 730)} END {exit !good}'
+  22.7 s  picture C14-maximised
+  22.7 s  double-click 640 15
+  22.9 s  until 5 env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: normal$' getwindowgeometry --shell | tr '\n' ';' | awk -F'[=;]' '{good = ($4 == 505 && $6 == 330 && $8 == 572 && $10 == 286)} END {exit !good}'
+  23.0 s  click 1041 287
+  23.1 s  until 5 env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: normal$' getwindowgeometry --shell | tr '\n' ';' | awk -F'[=;]' '{good = ($4 <= 10 && $6 <= 60 && $8 >= 1260 && $10 >= 730)} END {exit !good}'
+  23.1 s  wait 1
+  24.1 s  click 1219 15
+  24.2 s  until 5 ! env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: normal$'
+  24.4 s  wait 1
+  25.4 s  click 90 784
+  25.5 s  until 5 env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: normal$' getwindowgeometry --shell | tr '\n' ';' | awk -F'[=;]' '{good = ($4 <= 10 && $6 <= 60 && $8 >= 1260 && $10 >= 730)} END {exit !good}'
+  25.5 s  wait 1
+  26.5 s  double-click 640 15
+  26.7 s  until 5 env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: normal$' getwindowgeometry --shell | tr '\n' ';' | awk -F'[=;]' '{good = ($4 == 505 && $6 == 330 && $8 == 572 && $10 == 286)} END {exit !good}'
+  26.8 s  wait 1
+  27.8 s  run env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: normal$' getwindowgeometry --shell | tr '\n' ';' | awk -F'[=;]' '{good = ($4 == 505 && $6 == 330 && $8 == 572 && $10 == 286)} END {exit !good}'
+  27.9 s  click 1200 100
+  28.0 s  wait 1
+  29.0 s  picture C3-behind
+  29.0 s  click 1020 287
+  29.1 s  until 2 ! env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: normal$'
+  29.2 s  until 2 env DISPLAY=:0 xdotool search --onlyvisible --name '^strip$'
+            12582913
+  29.3 s  wait 1
+  30.3 s  picture C3-minimised
+  30.4 s  click 90 784
+  30.5 s  until 2 env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: normal$'
+            16777217
+  30.5 s  until 2 ! env DISPLAY=:0 xdotool search --onlyvisible --name '^strip$'
+  30.9 s  wait 1
+  31.9 s  picture C3-restored
+  31.9 s  click 1062 287
+  32.0 s  until 2 ! env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: normal$'
+  32.0 s  until 5 ! pgrep -f 'normal[.]exe'
+  32.1 s  picture C3-closed
+  32.1 s  run awk '/^syscr/ {print $2}' /proc/$(pgrep -x wineserver)/io > /run/requests
+  32.2 s  mark
+  32.2 s  double-click 50 572
+  32.4 s  until 10 env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: normal$'
+            16777217
+  32.4 s  measure second start of the same program
+  32.4 s  wait 1
+  33.4 s  run echo "requests to the shared part of Wine during the second start = $(($(awk '/^syscr/ {print $2}' /proc/$(pgrep -x wineserver)/io) - $(cat /run/requests)))"
+            requests to the shared part of Wine during the second start = 3650
+  33.5 s  keys alt+f4
+  33.6 s  until 5 ! pgrep -f 'normal[.]exe'
+  33.6 s  click 50 364
+  33.7 s  keys down
+  33.9 s  keys down
+  34.1 s  keys ret
+  34.2 s  until 10 env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: normal$'
+            16777217
+  34.2 s  run env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: normal$' windowmove --sync 500 450
+  34.3 s  wait 1
+  35.3 s  picture C4-keyboard
+  35.4 s  double-click 50 52
+  35.6 s  until 10 . /etc/os-release; env DISPLAY=:0 xdotool search --onlyvisible --name "^$NAME$"
+            18874369
+  35.6 s  wait 1
+  36.6 s  picture C5-message
+  36.6 s  run runuser -u user -- env HOME=/home/user DISPLAY=:0 WINEDEBUG=-all wine /run/job/files/look.exe | tr -d '\r'
+            window: Kusen
+              text: OK
+              text: broken.exe cannot start.
+            
+            It is not a Windows program.
+            window: desktop
+            window: Test: normal
+  36.8 s  expect broken.exe cannot start.
+  36.8 s  expect It is not a Windows program.
+  36.8 s  keys ret
+  36.9 s  until 5 . /etc/os-release; ! env DISPLAY=:0 xdotool search --onlyvisible --name "^$NAME$"
+  36.9 s  double-click 150 260
+  37.1 s  until 10 . /etc/os-release; env DISPLAY=:0 xdotool search --onlyvisible --name "^$NAME$"
+            18874369
+  37.2 s  wait 1
+  38.2 s  picture C5-missing-library
+  38.2 s  run runuser -u user -- env HOME=/home/user DISPLAY=:0 WINEDEBUG=-all wine /run/job/files/look.exe | tr -d '\r'
+            window: Kusen
+              text: OK
+              text: without-library.exe cannot start.
+            
+            A library that it needs is missing.
+            window: Test: normal
+            window: desktop
+  38.3 s  expect without-library.exe cannot start.
+  38.3 s  expect A library that it needs is missing.
+  38.3 s  keys ret
+  38.5 s  until 5 . /etc/os-release; ! env DISPLAY=:0 xdotool search --onlyvisible --name "^$NAME$"
+  38.5 s  double-click 50 468
+  38.7 s  until 10 env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: hang$'
+            20971521
+  38.8 s  run env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: hang$' windowmove --sync 200 100
+  38.9 s  double-click 50 156
+  39.1 s  until 10 env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: crash$'
+            25165825
+  39.2 s  wait 6
+  45.2 s  picture C10-crashed-and-hanging
+  45.2 s  run ! env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: crash$'
+  45.3 s  run tr -d '\r' < /home/user/.wine/drive_c/test-record.txt
+            normal: open
+            normal: closed
+            normal: open
+            normal: closed
+            normal: open
+            hang: open
+            crash: open
+            hang: hangs now
+            crash: crashes now
+  45.3 s  expect hang: hangs now
+  45.3 s  click 662 87
+  45.4 s  wait 12
+  57.4 s  picture C10-closing
+  57.5 s  click 586 259
+  57.6 s  until 10 ! pgrep -f 'hang[.]exe'
+  57.6 s  until 5 ! env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: hang'
+  57.6 s  click 600 600
+  57.8 s  until 5 grep 'normal: clicked' /home/user/.wine/drive_c/test-record.txt
+            normal: clicked
+  57.8 s  picture C10-closed
+  57.8 s  run sha256sum /etc/hostname > /run/hostname
+  57.9 s  double-click 50 364
+  58.1 s  until 10 grep 'forbidden: ' /home/user/.wine/drive_c/test-record.txt | grep -v open
+            forbidden: refused: PermissionDenied
+  58.1 s  run grep refused /home/user/.wine/drive_c/test-record.txt && sha256sum -c /run/hostname
+            forbidden: refused: PermissionDenied
+            /etc/hostname: OK
+  58.1 s  keys alt+f4
+  58.3 s  until 5 ! env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: forbidden$'
+  58.3 s  double-click 50 676
+  58.5 s  wait 3
+  61.5 s  run env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: outside$' getwindowgeometry
+            Window 20971521
+              Position: 808,537 (screen: 0)
+              Geometry: 472x286
+  61.6 s  run env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: outside$' getwindowgeometry --shell | tr '\n' ';' | awk -F'[=;]' '{good = ($4 >= 10 && $6 >= 60 && $4 + $8 <= 1280 && $6 <= 800)} END {exit !good}'
+  61.7 s  picture C12-outside
+  61.7 s  double-click 50 260
+  61.9 s  wait 3
+  64.9 s  run env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: edge$' getwindowgeometry --shell | tr '\n' ';' | awk -F'[=;]' '{good = ($4 >= 10 && $6 >= 60 && $4 + $8 <= 1280 && $6 <= 800)} END {exit !good}'
+  65.0 s  picture C12-edge
+  65.0 s  keys alt+f4
+  65.2 s  until 5 ! env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: edge$'
+  65.2 s  double-click 150 52
+  65.4 s  wait 3
+  68.4 s  run env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: tool$' getwindowgeometry --shell | tr '\n' ';' | awk -F'[=;]' '{good = ($4 >= 0 && $6 >= 0 && $4 + $8 <= 1280 && $6 <= 760)} END {exit !good}'
+  68.5 s  run pkill -f 'Desktop.tool[.]exe'
+  68.5 s  double-click 150 156
+  68.8 s  until 5 env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: whole$' getwindowgeometry --shell | tr '\n' ';' | awk -F'[=;]' '{good = ($4 <= 10 && $6 <= 60 && $8 >= 1260 && $10 >= 730)} END {exit !good}'
+  68.9 s  wait 1
+  69.9 s  run env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: whole$' getwindowgeometry --shell | tr '\n' ';' | awk -F'[=;]' '{good = ($4 <= 10 && $6 <= 60 && $8 >= 1260 && $10 >= 730)} END {exit !good}'
+  69.9 s  picture C14-opens-maximised
+  70.0 s  double-click 640 15
+  70.2 s  until 5 env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: whole$' getwindowgeometry --shell | tr '\n' ';' | awk -F'[=;]' '{good = ($8 == 472 && $10 == 286 && $4 < 300 && $6 < 300)} END {exit !good}'
+  70.3 s  keys alt+f4
+  70.4 s  until 5 ! env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: whole$'
+  70.5 s  click 600 600
+  70.6 s  click 1000 700
+  70.7 s  until 5 env DISPLAY=:0 xdotool getactivewindow getwindowname | grep -x 'Test: outside'
+            Test: outside
+  70.7 s  keys alt+tab
+  70.8 s  until 5 env DISPLAY=:0 xdotool getactivewindow getwindowname | grep -x 'Test: normal'
+            Test: normal
+  70.9 s  run pgrep -f 'desktop[.]exe' > /run/desktop; cat /run/desktop; pkill -9 -f 'desktop[.]exe'
+            383
+  70.9 s  mark
+  70.9 s  until 5 env DISPLAY=:0 xdotool search --onlyvisible --name '^desktop$' && ! pgrep -f 'desktop[.]exe' | grep -qxFf /run/desktop
+            23068675
+  71.4 s  measure the desktop is back after its own crash
+  71.4 s  wait 1
+  72.4 s  run env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: normal$'
+            16777217
+  72.5 s  picture C11-back
+  72.5 s  run cd /home/user/Desktop && sha256sum * | diff /run/before -
+  72.5 s  run ps -eo user,args | grep '[.]exe'
+            user     C:\windows\system32\services.exe
+            user     C:\windows\system32\winedevice.exe
+            user     C:\windows\system32\plugplay.exe
+            user     C:\windows\system32\explorer.exe /desktop
+            user     C:\windows\system32\svchost.exe -k LocalServiceNetworkRestricted
+            user     C:\windows\system32\winedevice.exe
+            user     C:\windows\system32\rpcss.exe
+            user     C:\users\user\Desktop\normal.exe
+            user     C:\users\user\Desktop\outside.exe
+            user     /usr/local/lib/desktop/desktop.exe
+  72.6 s  run cp /run/before /root/before && runuser -u user -- env HOME=/home/user DISPLAY=:0 WINEDEBUG=-all wine reg add 'HKCU\Software\Test' /v kept /d yes /f
+            reg: The operation completed successfully
+  72.8 s  power-button
+  72.8 s  off 20
