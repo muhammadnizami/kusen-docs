@@ -31,7 +31,7 @@ Kusen gets its own build of one fixed Wine release, so that we can correct Wine 
 | R13 | Switch off within 20 seconds, also while programs are open |
 | R14 | Keep settings that programs have just changed when the screen crashes or the system switches off normally |
 | R15 | Bring back the screen with the desktop within 10 seconds when it crashes, and the window manager within 5 |
-| R16 | Count in every report how many files are open on the empty desktop, and how many requests the second start of a program sends to the part of Wine that all programs share. A rise shows a slowdown before anybody can measure it in seconds |
+| R16 | Count in every report how many files are open on the empty desktop, and how many requests the second start of a program sends to the part of Wine that all programs share. A rise shows a slowdown before anybody can measure it in seconds. More than 2,500 files or 4,500 requests fail the run. On 28 December 2026 it was about 1,950 and 3,700 |
 
 ## How Windows behaves
 
