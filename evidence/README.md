@@ -4,6 +4,7 @@ Test reports, newest first. Each one says what was tested, what Windows did, wha
 
 | Date | Report | Result |
 |---|---|---|
+| 28 December 2026 | [Small gaps and the demo](2026-12-28-small-gaps-and-demo/) | Pass, after two rounds of QA. The demo runs on Windows without installing anything |
 | 27 December 2026 | [Audit of milestone 1](2026-12-27-milestone-1-audit/) | Pass, after fixes. 51 findings settled, and maximised windows work |
 | 27 December 2026 | [Newer kernel and our own Wine](2026-12-27-kernel-and-wine/) | Pass, after fixes. Threads wait up to 17 times shorter, and 32-bit programs run |
 | 26 December 2026 | [The first desktop](2026-12-26-first-desktop/) | Pass, after two rounds of fixes. Five known gaps |

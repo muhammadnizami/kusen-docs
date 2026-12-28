@@ -1,0 +1,361 @@
+   3.3 s  until 60 env DISPLAY=:0 xdotool search --onlyvisible --name '^desktop$'
+            12582915
+   4.3 s  run cp /run/job/files/window.exe /home/user/Desktop/normal.exe; pgrep -f 'desktop[.]exe' > /run/desktop
+   4.4 s  wait 3
+   7.4 s  run env DISPLAY=:0 xprop -root _NET_ACTIVE_WINDOW; env DISPLAY=:0 xprop -name desktop
+            _NET_ACTIVE_WINDOW(WINDOW): window id # 0xc00003
+            WM_STATE(WM_STATE):
+            		window state: Normal
+            		icon window: 0x0
+            _NET_WM_DESKTOP(CARDINAL) = 0
+            _NET_WM_ALLOWED_ACTIONS(ATOM) = 
+            _KDE_NET_WM_FRAME_STRUT(CARDINAL) = 0, 0, 0, 0
+            _NET_FRAME_EXTENTS(CARDINAL) = 0, 0, 0, 0
+            _NET_WM_STATE(ATOM) = _NET_WM_STATE_BELOW, _OB_WM_STATE_UNDECORATED
+            _OB_APP_TYPE(UTF8_STRING) = "normal"
+            _OB_APP_TITLE(UTF8_STRING) = "desktop"
+            _OB_APP_GROUP_CLASS(UTF8_STRING) = 
+            _OB_APP_GROUP_NAME(UTF8_STRING) = 
+            _OB_APP_CLASS(UTF8_STRING) = "desktop.exe"
+            _OB_APP_NAME(UTF8_STRING) = "desktop.exe"
+            _OB_APP_ROLE(UTF8_STRING) = 
+            _NET_WM_VISIBLE_ICON_NAME(UTF8_STRING) = "desktop"
+            _NET_WM_VISIBLE_NAME(UTF8_STRING) = "desktop"
+            _MOTIF_WM_HINTS(_MOTIF_WM_HINTS) = 0x3, 0x24, 0x0, 0x0, 0x0
+            _NET_WM_ICON(CARDINAL) = 	Icon (32 x 32):
+            	                                                                
+            	                      ░░░░░░░░░░░░░░░░░░░░                      
+            	                    ░░░░              ░░░░░░                    
+            	                    ░░░░░░░░░░    ░░░░░░░░░░                    
+            	                    ░░                    ░░                    
+            	                    ░░                    ░░                    
+            	                                          ░░                    
+            	                  ░░                  ░░  ░░░░                  
+            	                  ░░            ░░░░░░░░░░  ░░                  
+            	                  ░░        ░░▒▒▒▒▒▒░░░░░░  ░░                  
+            	                  ░░▒▒░░░░░░▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░                  
+            	                  ▒▒▓▓░░░░░░▓▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒░░                  
+            	                  ▒▒▓▓░░░░░░▒▒▒▒░░░░░░▒▒▒▒▒▒░░                  
+            	                  ▒▒▓▓░░░░▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒░░                  
+            	                  ░░▓▓▓▓░░▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░                  
+            	                  ░░▒▒▓▓▒▒▒▒▓▓▓▓▓▓▓▓▓▓▓▓▒▒░░░░                  
+            	                    ░░▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒░░░░                    
+            	                      ░░▒▒▒▒▓▓▓▓▓▓▒▒░░░░░░                      
+            	                        ░░░░░░▒▒░░░░░░░░                        
+            	                          ░░░░░░░░░░░░                          
+            	                            ░░░░▒▒░░                            
+            	                            ░░░░░░░░                            
+            	                              ░░░░                              
+            	                              ░░░░                              
+            	                              ░░░░                              
+            	                              ░░░░                              
+            	                          ░░░░░░▒▒░░░░░░                        
+            	                      ░░      ░░░░      ░░                      
+            	                    ░░      ░░░░░░░░░░    ░░                    
+            	                    ░░░░                ░░░░                    
+            	                      ░░░░░░░░░░░░░░░░░░░░                      
+            	                                                                
+            
+            
+            _NET_WM_NAME(UTF8_STRING) = "desktop"
+            WM_ICON_NAME(STRING) = "desktop"
+            WM_NAME(STRING) = "desktop"
+            WM_HINTS(WM_HINTS):
+            		Client accepts input or input focus: False
+            		Initial state is Normal State.
+            		bitmap id # to use for icon: 0xa00015
+            		bitmap id # of mask for icon: 0xa00017
+            		window id # of group leader: 0xc00003
+            _NET_WM_WINDOW_TYPE(ATOM) = _NET_WM_WINDOW_TYPE_DESKTOP
+            WM_NORMAL_HINTS(WM_SIZE_HINTS):
+            		program specified location: 0, 0
+            		program specified minimum size: 1280 by 799
+            		program specified maximum size: 1280 by 799
+            		window gravity: Static
+            XdndAware(ATOM) = BITMAP
+            _NET_WM_PID(CARDINAL) = 390
+            WM_LOCALE_NAME(STRING) = "C.UTF-8"
+            WM_CLIENT_MACHINE(STRING) = "kusen"
+            WM_CLASS(STRING) = "desktop.exe", "desktop.exe"
+            WM_PROTOCOLS(ATOM): protocols  WM_DELETE_WINDOW, _NET_WM_PING, WM_TAKE_FOCUS
+   7.6 s  until 5 env DISPLAY=:0 xprop -name desktop _NET_WM_WINDOW_TYPE | grep TYPE_DESKTOP
+            _NET_WM_WINDOW_TYPE(ATOM) = _NET_WM_WINDOW_TYPE_DESKTOP
+   7.6 s  wait 1
+   8.6 s  run env DISPLAY=:0 xprop -name desktop -f _NET_WM_WINDOW_TYPE 32a -set _NET_WM_WINDOW_TYPE _NET_WM_WINDOW_TYPE_NORMAL
+   8.6 s  until 5 env DISPLAY=:0 xprop -name desktop _NET_WM_WINDOW_TYPE | grep TYPE_DESKTOP
+            _NET_WM_WINDOW_TYPE(ATOM) = _NET_WM_WINDOW_TYPE_DESKTOP
+   8.7 s  keys down
+   8.9 s  keys ret
+   9.0 s  until 10 env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: normal$'
+            18874369
+   9.0 s  wait 1
+  10.0 s  keys alt+f4
+  10.2 s  until 5 ! env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: normal$'
+  10.2 s  wait 2
+  12.2 s  keys ret
+  12.4 s  until 10 env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: normal$'
+            18874369
+  12.4 s  keys alt+f4
+  12.5 s  until 5 ! env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: normal$'
+  12.6 s  run echo text > /home/user/Desktop/broken.exe
+  12.6 s  wait 2
+  14.6 s  double-click 50 52
+  14.8 s  until 10 . /etc/os-release; env DISPLAY=:0 xdotool search --onlyvisible --name "^$NAME$"
+            16777217
+  14.8 s  wait 1
+  15.8 s  keys ret
+  16.0 s  until 5 . /etc/os-release; ! env DISPLAY=:0 xdotool search --onlyvisible --name "^$NAME$"
+  16.0 s  wait 2
+  18.0 s  keys ret
+  18.2 s  until 10 . /etc/os-release; env DISPLAY=:0 xdotool search --onlyvisible --name "^$NAME$"
+            16777217
+  18.2 s  wait 1
+  19.2 s  keys ret
+  19.3 s  until 5 . /etc/os-release; ! env DISPLAY=:0 xdotool search --onlyvisible --name "^$NAME$"
+  19.4 s  wait 2
+  21.4 s  keys ret
+  21.5 s  until 10 . /etc/os-release; env DISPLAY=:0 xdotool search --onlyvisible --name "^$NAME$"
+            16777217
+  21.5 s  wait 1
+  22.5 s  keys spc
+  22.7 s  until 5 . /etc/os-release; ! env DISPLAY=:0 xdotool search --onlyvisible --name "^$NAME$"
+  22.7 s  wait 2
+  24.7 s  keys ret
+  24.9 s  until 10 . /etc/os-release; env DISPLAY=:0 xdotool search --onlyvisible --name "^$NAME$"
+            16777217
+  24.9 s  wait 1
+  25.9 s  keys ret
+  26.0 s  until 5 . /etc/os-release; ! env DISPLAY=:0 xdotool search --onlyvisible --name "^$NAME$"
+  26.1 s  run rm /home/user/Desktop/broken.exe
+  26.1 s  wait 2
+  28.1 s  double-click 50 52
+  28.3 s  until 10 env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: normal$'
+            18874369
+  28.4 s  wait 1
+  29.4 s  click 420 15
+  29.5 s  until 5 ! env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: normal$'
+  29.6 s  wait 1
+  30.6 s  keys ret
+  30.7 s  until 10 env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: normal$'
+            23068673
+  30.8 s  run pkill -f 'Desktop.normal[.]exe'
+  30.8 s  until 5 ! env DISPLAY=:0 xdotool search --onlyvisible --name '^strip$'
+  30.9 s  wait 1
+  31.9 s  run cd /home/user/Desktop; from=/usr/local/lib/wine/x86_64-windows/notepad.exe; size=$(stat -Lc %s $from); echo $from $size; for part in 5 20 40 60 80 99; do head -c $((size * part / 100)) $from > part$part.exe; done; for n in $(seq 0 19); do dd if=$from bs=$((size / 20 + 1)) skip=$n count=1 2>/dev/null >> slow.exe; sleep 0.2; done; cmp $from slow.exe
+            /usr/local/lib/wine/x86_64-windows/notepad.exe 332140
+  36.0 s  wait 2
+  38.0 s  picture robust-half-programs
+  38.0 s  run pgrep -f 'desktop[.]exe' | diff /run/desktop -
+  38.0 s  double-click 50 260
+  38.2 s  until 10 . /etc/os-release; env DISPLAY=:0 xdotool search --onlyvisible --name "^$NAME$"
+            16777217
+  38.3 s  wait 1
+  39.3 s  picture robust-half-program-message
+  39.3 s  run runuser -u user -- env HOME=/home/user DISPLAY=:0 WINEDEBUG=-all wine /run/job/files/look.exe | tr -d '\r'
+            window: Kusen
+              text: OK
+              text: part40.exe cannot start.
+            
+            The file is damaged or not complete.
+            window: desktop
+  39.4 s  expect part40.exe cannot start.
+  39.4 s  expect The file is damaged or not complete.
+  39.4 s  keys ret
+  39.5 s  run rm /home/user/Desktop/part*.exe /home/user/Desktop/slow.exe
+  39.5 s  run cp /run/job/files/giant.exe /home/user/Desktop/
+  39.6 s  wait 10
+  49.6 s  run pgrep -f 'desktop[.]exe' | diff /run/desktop - && rm /home/user/Desktop/giant.exe
+  49.6 s  run cp /run/job/files/*.lnk /home/user/Desktop/; ls /home/user/Desktop
+            args.lnk
+            dead.lnk
+            gone.lnk
+            large.lnk
+            normal.exe
+            small.lnk
+  49.6 s  wait 2
+  51.6 s  picture robust-links
+  51.7 s  double-click 50 52
+  51.9 s  until 10 ps -eo args | grep -i '^[^ ]*notepad.*linked.txt'
+            C:\Windows\System32\notepad.exe C:\linked.txt
+  51.9 s  wait 1
+  52.9 s  run pkill -f 'notepad[.]exe'
+  52.9 s  wait 1
+  53.9 s  double-click 50 156
+  54.1 s  until 10 . /etc/os-release; env DISPLAY=:0 xdotool search --onlyvisible --name "^$NAME$"
+            16777217
+  54.1 s  wait 1
+  55.1 s  picture robust-dead-link
+  55.2 s  run runuser -u user -- env HOME=/home/user DISPLAY=:0 WINEDEBUG=-all wine /run/job/files/look.exe | tr -d '\r'
+            window: Kusen
+              text: OK
+              text: dead.lnk cannot start.
+            
+            The link is damaged, or does not lead to a file.
+            window: desktop
+  55.2 s  expect dead.lnk cannot start.
+  55.2 s  expect The link is damaged, or does not lead to a file.
+  55.2 s  keys ret
+  55.4 s  double-click 50 260
+  55.6 s  until 10 . /etc/os-release; env DISPLAY=:0 xdotool search --onlyvisible --name "^$NAME$"
+            16777217
+  55.6 s  run runuser -u user -- env HOME=/home/user DISPLAY=:0 WINEDEBUG=-all wine /run/job/files/look.exe | tr -d '\r'
+            window: Kusen
+              text: OK
+              text: gone.lnk cannot start.
+            
+            It is a link to a file that does not exist:
+            C:\gone\here.exe
+            window: desktop
+  55.7 s  expect gone.lnk cannot start.
+  55.7 s  expect It is a link to a file that does not exist:
+  55.7 s  keys ret
+  55.9 s  run mkdir /home/user/.wine/drive_c/large && cp /run/job/files/window.exe /home/user/.wine/drive_c/large/normal.exe && chown -R user: /home/user/.wine/drive_c/large
+  55.9 s  double-click 50 364
+  56.1 s  until 10 env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: normal$' getwindowgeometry --shell | tr '\n' ';' | awk -F'[=;]' '{good = ($4 <= 10 && $6 <= 60 && $8 >= 1260 && $10 >= 700)} END {exit !good}'
+  56.2 s  run pkill -f 'large.normal[.]exe'
+  56.2 s  until 5 ! env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: normal$'
+  56.3 s  double-click 50 572
+  56.5 s  until 10 env DISPLAY=:0 xdotool search --onlyvisible --name '^strip$' && pgrep -f 'large.normal[.]exe'
+            12582913
+            897
+  56.9 s  run ! env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: normal$'
+  56.9 s  click 90 784
+  57.0 s  until 5 env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: normal$'
+            18874369
+  57.1 s  run pkill -f 'large.normal[.]exe'
+  57.1 s  until 5 ! env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: normal$'
+  57.2 s  run rm /home/user/Desktop/*.lnk
+  57.2 s  run cp /run/job/files/window.exe /home/user/Desktop/full-crash.exe
+  57.3 s  wait 2
+  59.3 s  double-click 50 52
+  59.5 s  until 10 env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: full-crash$'
+            18874369
+  59.5 s  until 10 ! env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: full-crash$'
+  62.5 s  wait 2
+  64.5 s  double-click 50 156
+  64.7 s  until 5 env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: normal$'
+            18874369
+  64.8 s  keys alt+f4
+  64.9 s  until 5 ! env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: normal$'
+  65.0 s  run cd /home/user/Desktop; rm *; for n in hang without-title; do cp /run/job/files/window.exe $n.exe; done
+  65.0 s  wait 2
+  67.0 s  double-click 50 52
+  67.2 s  until 10 env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: hang$'
+            18874369
+  67.3 s  run env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: hang$' windowmove --sync 200 100
+  67.4 s  wait 4
+  71.4 s  click 400 250
+  71.5 s  wait 8
+  79.5 s  picture robust-hanging
+  79.5 s  run env DISPLAY=:0 xdotool search --onlyvisible --name '^strip$'
+            12582913
+  79.5 s  click 620 87
+  79.6 s  until 5 ! env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: hang'
+  79.7 s  wait 1
+  80.7 s  picture robust-hanging-minimised
+  80.7 s  click 90 784
+  80.8 s  until 5 env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: hang'
+            18874369
+  80.8 s  wait 1
+  81.8 s  picture robust-hanging-back
+  81.9 s  click 662 87
+  82.0 s  wait 12
+  94.0 s  picture robust-end-process-question
+  94.0 s  click 586 259
+  94.1 s  until 10 ! pgrep -f 'Desktop.hang[.]exe'
+  94.1 s  until 5 ! env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: hang'
+  94.2 s  until 5 ! env DISPLAY=:0 xdotool search --onlyvisible --name '^strip$'
+  94.4 s  double-click 50 156
+  94.6 s  until 10 env DISPLAY=:0 xdotool search --onlyvisible --name '^strip$'
+            12582913
+  95.9 s  wait 1
+  96.9 s  picture robust-without-title
+  96.9 s  run env DISPLAY=:0 xrandr --size 1920x1080
+  97.0 s  until 5 env DISPLAY=:0 xdotool search --onlyvisible --name '^desktop$' getwindowgeometry --shell | tr '\n' ';' | awk -F'[=;]' '{good = ($8 == 1920 && $10 == 1079)} END {exit !good}'
+  97.4 s  until 5 env DISPLAY=:0 xdotool search --onlyvisible --name '^strip$' getwindowgeometry --shell | tr '\n' ';' | awk -F'[=;]' '{good = ($4 == 0 && $6 == 1048)} END {exit !good}'
+  97.5 s  run env DISPLAY=:0 xrandr --size 1280x800
+  97.5 s  until 5 env DISPLAY=:0 xdotool search --onlyvisible --name '^strip$' getwindowgeometry --shell | tr '\n' ';' | awk -F'[=;]' '{good = ($4 == 0 && $6 == 768)} END {exit !good}'
+  97.9 s  wait 1
+  98.9 s  click 90 784
+  99.0 s  until 5 env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: without-title$'
+            18874369
+  99.0 s  run pkill -9 -f 'without-title[.]exe'
+  99.1 s  run env DISPLAY=:0 xrandr --size 1920x1080
+  99.1 s  until 5 env DISPLAY=:0 xdotool search --onlyvisible --name '^desktop$' getwindowgeometry | grep 'Geometry: 1920x1079'
+              Geometry: 1920x1079
+  99.4 s  double-click 50 52
+  99.6 s  until 10 env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: hang$'
+            18874369
+  99.7 s  run env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: hang$' windowmove --sync 1400 850
+  99.8 s  wait 5
+ 104.8 s  run env DISPLAY=:0 xdotool mousemove 1500 950 click 1
+ 104.9 s  wait 7
+ 111.9 s  run env DISPLAY=:0 xrandr --size 1280x800
+ 111.9 s  until 8 env DISPLAY=:0 xdotool search --onlyvisible --name '^strip$' getwindowgeometry --shell | tr '\n' ';' | awk -F'[=;]' '{good = ($4 == 0 && $6 == 768)} END {exit !good}'
+ 112.4 s  click 90 784
+ 112.5 s  until 5 env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: hang' getwindowgeometry --shell | tr '\n' ';' | awk -F'[=;]' '{good = ($4 >= 10 && $6 >= 60 && $4 + $8 <= 1280 && $6 <= 740)} END {exit !good}'
+ 112.5 s  picture robust-hanging-smaller-screen
+ 112.5 s  run pkill -9 -f 'Desktop.hang[.]exe'
+ 112.6 s  until 5 ! env DISPLAY=:0 xdotool search --onlyvisible --name '^strip$'
+ 112.9 s  run cd /home/user/Desktop; rm *; for n in $(seq -w 120); do cp /run/job/files/window.exe program$n.exe; done
+ 113.1 s  wait 3
+ 116.1 s  picture robust-many-icons
+ 116.1 s  run rm /home/user/Desktop/*; cp /run/job/files/window.exe /home/user/Desktop/normal.exe
+ 116.1 s  run runuser -u user -- env HOME=/home/user DISPLAY=:0 WINEDEBUG=-all wine reg add 'HKCU\Software\Test' /v kept /d yes /f
+            reg: The operation completed successfully
+ 116.3 s  run pgrep -f 'desktop[.]exe' | diff /run/desktop - && pkill -9 Xorg
+ 116.3 s  mark
+ 116.3 s  wait 2
+ 118.3 s  until 8 env DISPLAY=:0 xdotool search --onlyvisible --name '^desktop$'
+            14680067
+ 118.4 s  measure the desktop is back after the screen crashed
+ 118.4 s  wait 3
+ 121.4 s  double-click 50 52
+ 121.6 s  until 10 env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: normal$'
+            18874369
+ 121.7 s  picture robust-after-screen-crash
+ 121.7 s  run grep '"kept"="yes"' /home/user/.wine/user.reg
+            "kept"="yes"
+ 121.8 s  run env DISPLAY=:0 xprop -name 'Test: normal' _NET_FRAME_EXTENTS
+            _NET_FRAME_EXTENTS(CARDINAL) = 5, 5, 30, 7
+ 121.8 s  expect = 5, 5, 30, 7
+ 121.8 s  run pgrep -x openbox > /run/openbox; pkill -9 -x openbox
+ 121.9 s  mark
+ 121.9 s  until 5 pgrep -x openbox | grep -vqxFf /run/openbox && env DISPLAY=:0 xprop -name 'Test: normal' _NET_FRAME_EXTENTS | grep '= 5, 5, 30, 7'
+            _NET_FRAME_EXTENTS(CARDINAL) = 5, 5, 30, 7
+ 122.3 s  measure windows can be moved again after their manager crashed
+ 122.3 s  wait 1
+ 123.3 s  picture robust-after-openbox-crash
+ 123.3 s  run env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: normal$' windowmove --sync 300 200
+ 123.3 s  wait 1
+ 124.3 s  drag 500 187 700 287
+ 124.6 s  wait 1
+ 125.6 s  run env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: normal$' getwindowgeometry
+            Window 18874369
+              Position: 505,330 (screen: 0)
+              Geometry: 472x286
+ 125.7 s  expect Position: 505,330
+ 125.7 s  double-click 640 287
+ 125.9 s  until 5 env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: normal$' getwindowgeometry --shell | tr '\n' ';' | awk -F'[=;]' '{good = ($4 <= 10 && $6 <= 60 && $8 >= 1260 && $10 >= 730)} END {exit !good}'
+ 125.9 s  run pgrep -x openbox > /run/openbox; pkill -9 -x openbox
+ 126.0 s  until 5 pgrep -x openbox | grep -vqxFf /run/openbox
+ 126.4 s  wait 1
+ 127.4 s  run env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: normal$' getwindowgeometry --shell | tr '\n' ';' | awk -F'[=;]' '{good = ($4 <= 10 && $6 <= 60 && $8 >= 1260 && $10 >= 730)} END {exit !good}'
+ 127.5 s  double-click 640 15
+ 127.7 s  until 5 env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: normal$' getwindowgeometry --shell | tr '\n' ';' | awk -F'[=;]' '{good = ($4 == 505 && $6 == 330 && $8 == 472 && $10 == 286)} END {exit !good}'
+ 127.8 s  run pgrep -f 'desktop[.]exe' > /run/desktop; pgrep -f 'normal[.]exe' > /run/program && pkill -9 -x wineserver
+ 127.8 s  mark
+ 127.8 s  until 10 env DISPLAY=:0 xdotool search --onlyvisible --name '^desktop$' && ! pgrep -f 'desktop[.]exe' | grep -qxFf /run/desktop
+            14680067
+ 127.9 s  measure the desktop is back after the shared part of wine crashed
+ 127.9 s  run ! ps -p $(paste -sd, /run/program)
+                PID TTY          TIME CMD
+ 128.0 s  wait 3
+ 131.0 s  double-click 50 52
+ 131.2 s  until 10 env DISPLAY=:0 xdotool search --onlyvisible --name '^Test: normal$'
+            18874369
+ 131.2 s  picture robust-after-wine-crash
+ 131.2 s  run test $(pgrep -x wineserver | wc -l) = 1 && systemctl is-active wine.service
+            active
+ 131.3 s  power-button
+ 131.3 s  off 20

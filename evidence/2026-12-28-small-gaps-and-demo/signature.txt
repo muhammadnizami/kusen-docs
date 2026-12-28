@@ -1,0 +1,7 @@
+signature 1
+image signature issuers:
+ - /CN=Debian Secure Boot CA
+image signature certificates:
+ - subject: /CN=Debian Secure Boot Signer 2022 - linux
+   issuer:  /CN=Debian Secure Boot CA
+The same kernel as in linux-image-7.3.8+deb13-amd64 from Debian's backports
