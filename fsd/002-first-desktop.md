@@ -27,8 +27,8 @@ After switching on, a person lands on a desktop and starts a Windows program by 
 | R15 | Open every window with its title bar on the screen, so that it can always be moved and closed |
 | R16 | Run programs without administrator rights in Linux, so that they cannot change the system's own files |
 | R17 | Measure on every run how long the first and the second start of the same program take, from the double-click to the window. Put both numbers in the report |
-| R18 | Maximise a window with its button or a double-click on its title bar, and back. Alt+Tab goes to the window that was used before |
-| R19 | Start links (`.lnk`) with the options and the folder they contain, and show the picture of the program they lead to |
+| R18 | Maximise a window with its button or a double-click on its title bar, and back. Alt+Tab goes to the window that was used before, also after a click on the desktop, and gives it the keyboard |
+| R19 | Start links (`.lnk`) with the options, the folder and the size of window (normal, minimised or maximised) they contain, and show the picture of the program they lead to |
 
 Notes, added after the audit:
 
@@ -38,7 +38,7 @@ Notes, added after the audit:
 - **R7:** a window that hangs is always listed at the bottom, with "Not responding" in front, because the system cannot tell whether it is minimised. It counts as hanging once something, such as a click, has waited five seconds for its answer.
 - **R9:** the desktop also follows when the size of the screen changes while it runs.
 - **R13:** a program that crashes disappears without a message for now.
-- **R15:** this is about opening. Afterwards a user may push a window over the edge, as on Windows, as long as 60 pixels of its title bar stay visible. If a window is wider than the screen, its left side is shown. Maximised windows are left alone.
+- **R15:** this is about opening. Afterwards a user may push a window over the edge, as on Windows, as long as 60 pixels of its title bar stay visible. If a window is wider than the screen, its left side is shown. Maximised windows are left alone. A click at the bottom brings a window that hangs back onto the screen, if it was shown before it hung.
 
 ## How Windows behaves
 
@@ -75,12 +75,12 @@ Not recorded yet: all of this on Windows 11 instead of Windows Server ([5](https
 | C11 | R14 | Open a program, then end the desktop's process | The desktop is back within five seconds, and the program is still open |
 | C12 | R15 | Start a program that asks for a position outside the screen, one whose close button would be outside, and a tool window outside | The whole title bar is on the screen each time |
 | C13 | R16 | Run a program that tries to change a system file of Linux | It is refused, and the file is unchanged |
-| C14 | R18 | Maximise a window with the button, then double-click its title bar. Do it again, but minimise it in between. Start a program that opens maximised, and make it smaller. Switch between two windows with Alt+Tab | The window fills the screen from its top left corner and comes back to its size and place both times. The program fills the screen, too. The other window becomes active |
-| C15 | R19 | Double-click a link with options, one whose file is gone, and one that never led to a file | The program starts with the options. The other two show a message with the right reason |
+| C14 | R18 | Maximise a window with the button, then double-click its title bar. Do it again, but minimise it in between. Start a program that opens maximised, and make it smaller. Switch between two windows with Alt+Tab, also after a click on the desktop and with one of them minimised | The window fills the screen from its top left corner and comes back to its size and place both times. The program fills the screen, too. The other window becomes active and has the keyboard |
+| C15 | R19 | Double-click a link with options, one that asks for a maximised window, one whose file is gone, and one that never led to a file | The first program starts with the options, and the second one fills the screen. The other two show a message with the right reason |
 
 The checks run on every change, from [`use.txt`](https://github.com/muhammadnizami/kusen/blob/main/tests/desktop/use.txt), [`again.txt`](https://github.com/muhammadnizami/kusen/blob/main/tests/desktop/again.txt) and [`name.txt`](https://github.com/muhammadnizami/kusen/blob/main/tests/desktop/name.txt). What QA broke is checked again by [`robust.txt`](https://github.com/muhammadnizami/kusen/blob/main/tests/desktop/robust.txt), together with C15. A small program reads the text of messages, and [`check_pictures.py`](https://github.com/muhammadnizami/kusen/blob/main/tests/desktop/check_pictures.py) notices when an icon or the name in the corner is missing. Whether a picture looks right is judged by a person or by QA.
 
-Known gaps: a window that hangs while it opens outside the screen or while the screen gets smaller (R15, [24](https://github.com/muhammadnizami/kusen/issues/24)), names in Japanese, Chinese and Korean (R3, [25](https://github.com/muhammadnizami/kusen/issues/25)), Alt+Tab, which also goes to the desktop itself and does not always give the keyboard (R18, [26](https://github.com/muhammadnizami/kusen/issues/26)), the keyboard in the question whether to end a program (R13, [27](https://github.com/muhammadnizami/kusen/issues/27)), links with a picture of their own, picture files that do not show themselves, and programs whose picture is over 1,024 pixels, packed in an old way or behind more than 64 MB of other content (R3, [28](https://github.com/muhammadnizami/kusen/issues/28)).
+Known gaps: a window that hangs while it opens outside the screen (R15, [24](https://github.com/muhammadnizami/kusen/issues/24)), names in Japanese, Chinese and Korean (R3, [25](https://github.com/muhammadnizami/kusen/issues/25)), the keyboard in the question whether to end a program (R13, [27](https://github.com/muhammadnizami/kusen/issues/27)), links with a picture of their own, picture files that do not show themselves, and programs whose picture is over 1,024 pixels, packed in an old way or behind more than 64 MB of other content (R3, [28](https://github.com/muhammadnizami/kusen/issues/28)).
 
 ## Must not break
 
